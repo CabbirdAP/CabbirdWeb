@@ -1,0 +1,21 @@
+{
+  "name": "cabbird-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cabbird 菜鸡 项目主页 —— Vite + Vue 3 静态站点，可部署到 GitHub Pages",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:content": "node scripts/check-content.mjs",
+    "check:render": "node scripts/verify-render.mjs zh && node scripts/verify-render.mjs en"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.11"
+  }
+}

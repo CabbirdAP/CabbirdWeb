@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-locale="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cabbird 菜鸡 · 《蓝色星原: 旅谣》插件平台</title>
+  <meta name="description" content="Cabbird 菜鸡：稳定、灵活、开放的《蓝色星原: 旅谣》插件平台。游戏内管理界面、19 个内建插件、第三方插件管理、面向 Unity / IL2CPP 的纯 C ABI v1 SDK 与完整插件生命周期。" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="site-root" content="./" />
+  <meta name="locale-switch" content="./en/" />
+  <meta property="og:title" content="Cabbird 菜鸡 · 《蓝色星原: 旅谣》插件平台" />
+  <meta property="og:description" content="稳定、灵活、开放的《蓝色星原: 旅谣》插件平台。游戏内管理界面 · 19 个内建插件 · Windows x64 · C++20 · Unity 2022.3 IL2CPP · Plugin ABI v1 · AGPL-3.0-only" />
+  <meta property="og:image" content="/logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <script>
+    // 首屏前先定主题，避免深色页面闪白；?theme=dark|light 可直接指定
+    try {
+      var q = (new URLSearchParams(location.search).get('theme') || '').toLowerCase();
+      var saved = q === 'dark' || q === 'light' ? q : localStorage.getItem('cabbird-theme');
+      var light = saved === 'light' || (!saved && matchMedia('(prefers-color-scheme: light)').matches);
+      document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+  <script>
+    // 语言引导：?lang= 显式指定 > 本地记住的偏好 > 浏览器语言；与当前页面声明的语言
+    // 不一致时，在首屏渲染前跳到对应语言的同一页面（replace，不留历史记录）
+    (function () {
+      try {
+        var KEY = 'cabbird-lang';
+        function norm(v) {
+          v = String(v || '').toLowerCase();
+          if (v.indexOf('zh') === 0) return 'zh';
+          if (v.indexOf('en') === 0) return 'en';
+          return '';
+        }
+        var params = new URLSearchParams(location.search);
+        var explicit = norm(params.get('lang'));
+        if (explicit) localStorage.setItem(KEY, explicit);
+        var stored = norm(localStorage.getItem(KEY));
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+        var detected = 'en';
+        for (var i = 0; i < langs.length; i++) {
+          var hit = norm(langs[i]);
+          if (hit) { detected = hit; break; }
+        }
+        var want = explicit || stored || detected;
+        var here = norm(document.documentElement.getAttribute('data-locale'));
+        var switcher = document.querySelector('meta[name="locale-switch"]');
+        if (want && here && want !== here && switcher) {
+          var query = ['lang=' + want];
+          var theme = params.get('theme');
+          if (theme) query.push('theme=' + encodeURIComponent(theme));
+          // 语言页面锚点 id 一致，所以 hash 一起带过去
+          location.replace(switcher.getAttribute('content') + '?' + query.join('&') + location.hash);
+        }
+      } catch (e) { /* 隐私模式等异常：保持当前语言 */ }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
