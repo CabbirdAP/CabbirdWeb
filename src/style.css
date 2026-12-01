@@ -257,6 +257,68 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
 
 .tagline { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--text); font-weight: 550; margin-bottom: .55rem; }
 
+.hero-quote {
+  position: relative;
+  margin: 1rem 0 0;
+  padding: 1rem 1.35rem .9rem 2.25rem;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 48%, transparent);
+  border-left: 4px solid var(--accent-2);
+  border-radius: 12px;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent-2) 15%, var(--surface-2)),
+      color-mix(in srgb, var(--accent) 6%, transparent)
+    );
+  box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--accent-2) 55%, transparent);
+}
+.hero-quote::before {
+  content: "“";
+  position: absolute;
+  left: .65rem;
+  top: .32rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--accent-2) 60%, transparent);
+  pointer-events: none;
+}
+.hero-quote-text {
+  margin: 0;
+  font-size: clamp(1.16rem, 2.5vw, 1.44rem);
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  color: #ffe29a;
+}
+.hero-quote-by {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .65rem;
+  margin-top: .55rem;
+  font-size: clamp(.94rem, 1.6vw, 1.04rem);
+  font-weight: 650;
+  color: var(--accent-2);
+}
+.hero-quote-by::before {
+  content: "";
+  display: inline-block;
+  width: 2.8rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .85;
+}
+.hero-quote-by cite { font-style: normal; }
+html[data-theme="light"] .hero-quote {
+  background: linear-gradient(135deg, #fff6df, #fffdf7);
+  border-color: #e6ba5e;
+  box-shadow: 0 12px 26px -20px rgba(196, 125, 10, .45);
+}
+html[data-theme="light"] .hero-quote-text { color: #7a4200; }
+html[data-theme="light"] .hero-quote-by { color: #a65c00; }
+
 .cta { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.05rem 0 0; }
 
 /* ---------- 首屏主视觉：Cabbird 标志 ---------- */

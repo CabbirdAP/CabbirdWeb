@@ -9,6 +9,10 @@ import { asset, downloads, meta } from '../data/site.js'
       <div class="hero-text">
         <h1>{{ meta.name }} <span v-if="meta.cnName" class="grad">{{ meta.cnName }}</span></h1>
         <p class="tagline">{{ meta.tagline }}</p>
+        <blockquote v-if="meta.shoutout" class="hero-quote">
+          <p class="hero-quote-text">{{ meta.shoutout.quote }}</p>
+          <footer class="hero-quote-by"><cite>{{ meta.shoutout.by }}</cite></footer>
+        </blockquote>
 
         <div class="cta">
           <a
