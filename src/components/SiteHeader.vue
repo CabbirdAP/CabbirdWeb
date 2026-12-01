@@ -15,34 +15,15 @@ import {
   ui
 } from '../data/site.js'
 
-const props = defineProps({
+defineProps({
   /** 当前页面标识：'home'（同时用于语言切换时的同名页面跳转） */
-  current: { type: String, default: 'home' },
-  themeToggle: { type: Boolean, default: true }
+  current: { type: String, default: 'home' }
 })
 
-const theme = ref('dark')
 const active = ref('')
 const progress = ref(0)
-const STORAGE_KEY = 'cabbird-theme'
 
 const sectionItems = navItems.filter((item) => item.href?.startsWith('#'))
-
-function applyTheme(next) {
-  theme.value = next
-  document.documentElement.setAttribute('data-theme', next)
-  const color = next === 'light' ? '#f7f8fb' : '#0b0e14'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
-  try {
-    localStorage.setItem(STORAGE_KEY, next)
-  } catch {
-    /* 隐私模式下忽略 */
-  }
-}
-
-function toggleTheme() {
-  applyTheme(theme.value === 'light' ? 'dark' : 'light')
-}
 
 let ticking = false
 
@@ -70,21 +51,7 @@ function scheduleScroll() {
 }
 
 onMounted(() => {
-  if (props.themeToggle) {
-    const query = (new URLSearchParams(location.search).get('theme') || '').toLowerCase()
-    let saved = null
-    try {
-      saved = localStorage.getItem(STORAGE_KEY)
-    } catch {
-      /* ignore */
-    }
-    if (query === 'dark' || query === 'light') saved = query
-    const prefersLight =
-      saved === 'light' ||
-      (!saved && window.matchMedia?.('(prefers-color-scheme: light)').matches)
-    applyTheme(prefersLight ? 'light' : 'dark')
-  }
-
+  document.documentElement.setAttribute('data-theme', 'dark')
   window.addEventListener('scroll', scheduleScroll, { passive: true })
   window.addEventListener('resize', scheduleScroll)
   onScroll()
@@ -128,16 +95,6 @@ onBeforeUnmount(() => {
         >
           {{ switchLabel }}
         </a>
-        <button
-          v-if="themeToggle"
-          class="icon-btn"
-          type="button"
-          :aria-label="theme === 'light' ? ui.themeToDark : ui.themeToLight"
-          :title="ui.themeTitle"
-          @click="toggleTheme"
-        >
-          ◐
-        </button>
         <a
           class="btn btn-discord btn-sm"
           :href="links.discord"

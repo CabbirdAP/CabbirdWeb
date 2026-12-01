@@ -69,7 +69,6 @@ if (locale === 'zh') {
       'grad">菜鸡',
       '蓝色星原: 旅谣',
       '没有大厂的命，得了大厂的病。',
-      '致xxx公司',
       '内建插件',
       '22 个面向用户的内建插件',
       '面向用户',
@@ -114,7 +113,6 @@ if (locale === 'zh') {
     [
       'Azur Promilia',
       'No big-tech fate, yet caught the big-tech disease.',
-      'To xxx Corp.',
       'Built-in plugins',
       '22 player-facing built-in plugins',
       'For players',

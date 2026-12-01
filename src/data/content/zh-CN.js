@@ -33,8 +33,7 @@ export default {
     cnName: '菜鸡',
     tagline: '稳定、灵活、开放的《蓝色星原: 旅谣》插件平台',
     shoutout: {
-      quote: '没有大厂的命，得了大厂的病。',
-      by: '致上海蛮啾网络科技有限公司'
+      quote: '没有大厂的命，得了大厂的病。'
     },
     license: 'AGPL-3.0-only'
   },
