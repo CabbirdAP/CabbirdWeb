@@ -1,7 +1,7 @@
 /**
  * English copy (/en/). Structure mirrors zh-CN.js — keep both in sync field by field.
  *
- * Content follows the current CabbirdAP/Cabbird docs (README + docs/ + plugins/, synced 2026-11):
+ * Content follows the current CabbirdAP/Cabbird docs (README + docs/ + plugins/, synced 2026-12):
  * built-in plugin names come from each plugin package manifest.json and docs/user-guide/built-in-plugins.md,
  * wording for install/config/troubleshooting from docs/user-guide/ and locales/host/en-US.json.
  */
@@ -65,7 +65,7 @@ export default {
       {
         icon: '🚀',
         title: 'Launch and attach',
-        text: 'Extract the runtime package and open the launcher to start the game via the official launcher and attach Core automatically, with live process status refresh and no proxy DLL written into the game folder; newer releases can be checked and updated right inside the launcher.'
+        text: 'Extract the runtime package and open the launcher — supporting CN, Global and Japan clients — to launch via the official launcher and attach Core automatically, with live process refresh, no proxy DLLs in the game folder, and built-in update checks.'
       },
       {
         icon: '🪟',
@@ -75,7 +75,7 @@ export default {
       {
         icon: '🔌',
         title: 'Practical built-in plugins',
-        text: 'The runtime ships {plugins} player-facing built-in plugins covering coordinates, status bar, entity overlay, player and entity teleport, move speed, story tools, free flight, damage multiplier and god mode, collectibles, auto puzzle, auto loot, pose editing and camera tools — all disabled by default and enabled on demand.'
+        text: 'The runtime ships {plugins} player-facing built-in plugins covering coordinates, status bar, entity overlay, teleport, move speed, FPS unlock and global speed, story tools, free flight, damage multiplier, god mode and always crit, collectibles and special Kibo markers, auto puzzle, auto loot, pose editing and camera tools — all disabled by default and enabled on demand.'
       },
       {
         icon: '🌐',
@@ -133,8 +133,8 @@ export default {
     {
       group: 'user',
       name: 'Player Teleport',
-      text: 'Teleports the controlled player or listed role entities to target coordinates, with relative offsets, rotation, and tracked map-target teleport with hotkey.',
-      tags: 'teleport coordinates tracked target hotkey playerteleport'
+      text: 'Teleports the controlled player or listed role entities to target coordinates, with relative offsets, rotation, manual map marks, and cross-map tracked main/side quest teleport.',
+      tags: 'teleport coordinates tracked target quest mark cross-map hotkey playerteleport'
     },
     {
       group: 'user',
@@ -162,6 +162,18 @@ export default {
     },
     {
       group: 'user',
+      name: 'Global Speed',
+      text: 'Scales global game time via UnityEngine.Time.timeScale (0.1x–20x) for animations, movement, skills and UI timers, restoring cleanly on stop.',
+      tags: 'global speed time scale speed globalspeed'
+    },
+    {
+      group: 'user',
+      name: 'FPS Unlock',
+      text: 'Sets Application.targetFrameRate (0–1000, 0 for unlimited) and disables VSync, reapplying across scene or resolution changes and restoring on stop.',
+      tags: 'fps unlock frame rate vsync unlimited fpsunlock'
+    },
+    {
+      group: 'user',
       name: 'Story Tools',
       text: 'Unlocks the native skip button, supports automatic story skipping and dialogue auto-play, and scales story playback speed from 1x to 9x.',
       tags: 'story skip autoplay speed dialogue storytools'
@@ -180,9 +192,21 @@ export default {
     },
     {
       group: 'user',
+      name: 'Always Crit',
+      text: "Resets the controlled player's critical roll to 0 after damage calculation (requires existing crit rate), leaving enemies and other attackers unchanged.",
+      tags: 'always crit critical hit damage alwayscrit'
+    },
+    {
+      group: 'user',
       name: 'No Camera Fade',
-      text: 'Zeros the camera distance and angle fade thresholds so the character stays clearly visible instead of fading out when the camera moves close or sweeps past.',
-      tags: 'camera fade blur visibility nocamerafade'
+      text: 'Zeros camera-to-character fade thresholds including NPC and mount groups so models stay clearly visible on foot and while riding.',
+      tags: 'camera fade blur visibility mount nocamerafade'
+    },
+    {
+      group: 'user',
+      name: 'Special Kibo Markers',
+      text: 'Shows native guide icons and distances for multiple special Kibos at any distance using world spawn info, restoring native range on stop.',
+      tags: 'special kibo markers guide icon distance specialkibomarkers'
     },
     {
       group: 'user',
@@ -205,7 +229,7 @@ export default {
     {
       group: 'user',
       name: 'Auto Loot',
-      text: 'Filters loaded targets within 1–200 m by interaction whitelist and automatically triggers native interactions for combat chests, collections, Astraxioms and more.',
+      text: 'Filters loaded targets within 1–200 m by interaction whitelist and automatically triggers native interactions for combat and world chests, collections, Astraxioms and more.',
       tags: 'loot pickup chest collection astraxiom autoloot'
     },
     {
@@ -223,8 +247,8 @@ export default {
     {
       group: 'developer',
       name: 'IL2CPP Dump',
-      text: 'Exports live IL2CPP fields, methods, properties, interfaces, plaintext metadata and active resource/Lua catalogs on demand; visible only in developer mode.',
-      tags: 'il2cpp dump metadata lua catalog unitydump'
+      text: 'Exports live IL2CPP fields (with optional class-name filtering), methods, properties, interfaces, plaintext metadata and active resource/Lua catalogs on demand; visible only in developer mode.',
+      tags: 'il2cpp dump class filter metadata lua catalog unitydump'
     }
   ],
 
@@ -263,16 +287,18 @@ export default {
           (administrator privileges are required).`
       },
       {
-        title: 'Confirm the two paths in the launcher',
-        html: `On the <b>Launch</b> page, confirm <b>Launcher directory</b> points to the folder containing the official
-          <code>launcher.exe</code> and <b>Game directory</b> directly contains <code>AzurPromilia.exe</code>.
-          Use the button on the right to repick either path if needed.`
+        title: 'Pick your region and confirm both paths',
+        html: `On the <b>Launch</b> page, select <b>CN / Global / Japan</b> at the top (each client saves its own paths),
+          confirm <b>Launcher directory</b> points to the official launcher (<code>launcher.exe</code> for CN/Global,
+          <code>AZUPRO_JP_Gamelauncher.exe</code> for Japan) and <b>Game directory</b> directly contains
+          <code>AzurPromilia.exe</code> (<code>AzurPromiliaJP.exe</code> for Japan). Use the button on the right to repick either path if needed.`
       },
       {
         title: 'Launch through the official launcher and attach',
-        html: `Make sure the game is not already running, then click <b>Launch + attach</b>. The launcher starts the
-          official <code>launcher.exe</code>, waits for the new <code>AzurPromilia.exe</code> process, and maps
-          <code>Cabbird.Core.dll</code> automatically with live process status refresh.`
+        html: `Make sure the game is not already running, then click <b>Launch + attach</b> (for an uninstalled Japan client,
+          click <b>Open the Japanese launcher</b> first and refresh once downloaded). The launcher starts the official
+          launcher, waits for the new game process (<code>AzurPromilia.exe</code> or <code>AzurPromiliaJP.exe</code>),
+          and maps <code>Cabbird.Core.dll</code> automatically with live process status refresh.`
       },
       {
         title: 'Enter the game and accept the first-run notice',
@@ -296,7 +322,10 @@ export default {
     Cabbird.Core.dll
     cabbird.ini
     plugin-repositories.json
-    profiles\\unity-build-profiles.json
+    profiles\\
+      cn\\unity-build-profiles.json
+      global\\unity-build-profiles.json
+      jp\\unity-build-profiles.json
     plugins\\<PluginName>\\
       plugin.dll
       manifest.json`,
@@ -347,9 +376,10 @@ export default {
       },
       {
         q: '"Launch + attach" stays disabled in the launcher?',
-        a: `Confirm <code>Cabbird\\Cabbird.Core.dll</code> is present, both the launcher and game directories are set,
-          and no <code>AzurPromilia.exe</code> process is currently running (exit the game first; the process list
-          refreshes automatically). Also make sure the launcher runs with administrator privileges.`
+        a: `Confirm <code>Cabbird\\Cabbird.Core.dll</code> is present, both the launcher and game directories are set
+          for the selected client (CN / Global / Japan), and no game process (<code>AzurPromilia.exe</code> /
+          <code>AzurPromiliaJP.exe</code>) is currently running (exit the game first; the process list refreshes
+          automatically). Also make sure the launcher runs with administrator privileges.`
       },
       {
         q: 'Where are logs and plugin settings stored?',

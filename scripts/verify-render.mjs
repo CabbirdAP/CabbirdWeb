@@ -69,14 +69,18 @@ if (locale === 'zh') {
       'grad">菜鸡',
       '蓝色星原: 旅谣',
       '内建插件',
-      '18 个面向用户的内建插件',
+      '22 个面向用户的内建插件',
       '面向用户',
       '开发者模式',
       '玩家坐标',
       '状态条',
       '实体透视',
       '玩家传送',
+      '全局速度',
+      '帧率解锁',
       '自由飞行',
+      '必定暴击',
+      '特殊奇波标记',
       '收集物',
       '自动解谜',
       '自动拾取',
@@ -86,6 +90,7 @@ if (locale === 'zh') {
       'IL2CPP 导出',
       'CabbirdLauncher.exe',
       'AzurPromilia.exe',
+      'AzurPromiliaJP.exe',
       '首次使用须知',
       'cabbird-runtime.jsonl',
       '第三方插件安全提示',
@@ -94,11 +99,11 @@ if (locale === 'zh') {
     '中文首页'
   )
   const cards = (home.match(/class="plugin"/g) ?? []).length
-  if (cards !== 19) {
-    console.error(`✗ 内建插件卡片数 ${cards} ≠ 19`)
+  if (cards !== 23) {
+    console.error(`✗ 内建插件卡片数 ${cards} ≠ 23`)
     ok = false
   } else {
-    console.log('✓ 内建插件卡片 19 张（18 面向用户 + 1 开发者模式）')
+    console.log('✓ 内建插件卡片 23 张（22 面向用户 + 1 开发者模式）')
   }
   ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', '异环', '爱发电', 'Ko-fi'], '中文首页无残留文案')
 } else {
@@ -107,14 +112,18 @@ if (locale === 'zh') {
     [
       'Azur Promilia',
       'Built-in plugins',
-      '18 player-facing built-in plugins',
+      '22 player-facing built-in plugins',
       'For players',
       'Developer mode',
       'Player Coordinates',
       'Status Bar',
       'Entity Overlay',
       'Player Teleport',
+      'Global Speed',
+      'FPS Unlock',
       'Free Flight',
+      'Always Crit',
+      'Special Kibo Markers',
       'Collectibles',
       'Auto Puzzle',
       'Auto Loot',
@@ -124,6 +133,7 @@ if (locale === 'zh') {
       'IL2CPP Dump',
       'CabbirdLauncher.exe',
       'AzurPromilia.exe',
+      'AzurPromiliaJP.exe',
       'Before You Start',
       'cabbird-runtime.jsonl',
       'Third-party plugin safety',
@@ -132,11 +142,11 @@ if (locale === 'zh') {
     '英文首页'
   )
   const cards = (home.match(/class="plugin"/g) ?? []).length
-  if (cards !== 19) {
-    console.error(`✗ 内建插件卡片数 ${cards} ≠ 19`)
+  if (cards !== 23) {
+    console.error(`✗ 内建插件卡片数 ${cards} ≠ 23`)
     ok = false
   } else {
-    console.log('✓ 内建插件卡片 19 张（18 player-facing + 1 developer）')
+    console.log('✓ 内建插件卡片 23 张（22 player-facing + 1 developer）')
   }
   ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', 'Neverness', 'Afdian', 'Ko-fi'], '英文首页无残留文案')
 }

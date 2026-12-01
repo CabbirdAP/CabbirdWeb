@@ -2,7 +2,7 @@
  * 简体中文文案（站点根目录 /）。
  * 与 en.js 保持完全相同的结构 —— 加字段时两边一起加，缺字段会直接渲染成空白。
  *
- * 内容以 CabbirdAP/Cabbird 的当前文档为准（README + docs/ + plugins/，2026-11 同步）：
+ * 内容以 CabbirdAP/Cabbird 的当前文档为准（README + docs/ + plugins/，2026-12 同步）：
  * 内建插件清单取自各插件目录的 manifest.json、locales/zh-CN.json 与 docs/user-guide/built-in-plugins.md，
  * 安装、配置与排错措辞取自 docs/user-guide/{installation,quickstart,configuration,troubleshooting}.md。
  */
@@ -64,7 +64,7 @@ export default {
       {
         icon: '🚀',
         title: '启动与附加',
-        text: '解压运行包后打开启动器，通过官方启动器启动游戏并自动附加 Core，进程状态自动刷新，不往游戏目录写入代理 DLL；后续版本支持在启动器内检查并更新。'
+        text: '解压运行包后打开启动器，支持 CN / Global / JP 三服客户端，通过官方启动器启动游戏并自动附加 Core，进程状态自动刷新，不往游戏目录写入代理 DLL；后续版本支持在启动器内检查并更新。'
       },
       {
         icon: '🪟',
@@ -74,7 +74,7 @@ export default {
       {
         icon: '🔌',
         title: '实用内建插件',
-        text: '{plugins} 个面向用户的内建插件随运行包提供，覆盖坐标与状态条、实体透视、传送、移动速度、剧情工具、自由飞行、倍攻与无敌、收集物、自动解谜、自动拾取、姿态编辑与相机工具，全部默认关闭、按需启用。'
+        text: '{plugins} 个面向用户的内建插件随运行包提供，覆盖坐标与状态条、实体透视、传送、移动速度、帧率解锁与全局速度、剧情工具、自由飞行、倍攻、无敌与必定暴击、收集物与特殊奇波标记、自动解谜、自动拾取、姿态编辑与相机工具，全部默认关闭、按需启用。'
       },
       {
         icon: '🌐',
@@ -132,8 +132,8 @@ export default {
     {
       group: 'user',
       name: '玩家传送',
-      text: '将当前受控玩家或角色列表中的其他角色传送到指定坐标，支持相对偏移、旋转及一键传送到地图追踪目标。',
-      tags: '传送 坐标 追踪目标 快捷键 playerteleport teleport'
+      text: '将当前受控玩家或角色列表中的其他角色传送到指定坐标，支持相对偏移、旋转、手动标记点及主线／支线追踪目标跨地图传送。',
+      tags: '传送 坐标 追踪目标 主线 支线 标记 跨地图 快捷键 playerteleport teleport'
     },
     {
       group: 'user',
@@ -161,6 +161,18 @@ export default {
     },
     {
       group: 'user',
+      name: '全局速度',
+      text: '通过 UnityEngine.Time.timeScale 缩放全局时间速度（0.1–20 倍），影响动画、移动、技能与界面计时，停用时恢复原值。',
+      tags: '全局速度 时间 倍速 加速 timescale globalspeed'
+    },
+    {
+      group: 'user',
+      name: '帧率解锁',
+      text: '设置目标帧率（0–1000，0 为不限帧）并关闭垂直同步，切场景或分辨率后自动保持，停用时恢复原设置。',
+      tags: '帧率 解锁 垂直同步 fps vsync fpsunlock'
+    },
+    {
+      group: 'user',
       name: '剧情工具',
       text: '解锁游戏原生跳过按钮、支持自动跳过剧情与对话自动播放，并可将剧情播放速度调至 1–9 倍。',
       tags: '剧情 跳过 自动播放 倍速 storytools'
@@ -179,9 +191,21 @@ export default {
     },
     {
       group: 'user',
+      name: '必定暴击',
+      text: '在伤害计算后将受控玩家的暴击随机值重置为 0（需自身具备一定暴击率），怪物与队友不受影响。',
+      tags: '暴击 必定暴击 伤害 crit alwayscrit'
+    },
+    {
+      group: 'user',
       name: '反虚化',
-      text: '镜头贴近或掠过角色时将相机淡出阈值归零，保持角色模型始终清晰可见，不再半透明隐藏。',
-      tags: '反虚化 相机 镜头 模型 nocamerafade fade'
+      text: '镜头贴近或掠过角色时将相机、坐骑与 NPC 淡出阈值归零，步行与骑乘时角色模型均保持清晰可见。',
+      tags: '反虚化 相机 镜头 模型 坐骑 nocamerafade fade'
+    },
+    {
+      group: 'user',
+      name: '特殊奇波标记',
+      text: '无视距离同时显示当前世界多个特殊奇波的原生引导图标与距离，无需独立窗口，停用时恢复原生距离范围。',
+      tags: '奇波 特殊奇波 标记 引导 图标 kibo markers specialkibomarkers'
     },
     {
       group: 'user',
@@ -204,7 +228,7 @@ export default {
     {
       group: 'user',
       name: '自动拾取',
-      text: '按 1–200 米距离与交互白名单分类筛选附近已加载目标，自动触发战斗宝箱、采集物、星轴等原生交互。',
+      text: '按 1–200 米距离与交互白名单分类筛选附近已加载目标，自动触发战斗／世界宝箱、采集物、星轴等原生交互。',
       tags: '自动 拾取 宝箱 采集 星轴 autoloot pickup'
     },
     {
@@ -222,8 +246,8 @@ export default {
     {
       group: 'developer',
       name: 'IL2CPP 导出',
-      text: '按需导出实时 IL2CPP 类型字段、方法、属性、接口、明文 metadata 与资源／Lua 清单，仅在开发者模式下显示。',
-      tags: 'il2cpp dump 导出 元数据 lua 清单 unitydump'
+      text: '按需导出实时 IL2CPP 类型字段（支持类名子串过滤）、方法、属性、接口、明文 metadata 与资源／Lua 清单，仅在开发者模式下显示。',
+      tags: 'il2cpp dump 导出 类过滤 元数据 lua 清单 unitydump'
     }
   ],
 
@@ -260,15 +284,17 @@ export default {
           然后运行其中的 <code>CabbirdLauncher.exe</code>（启动器需要管理员权限）。`
       },
       {
-        title: '确认启动器里的两处路径',
-        html: `打开启动器的<b>启动</b>页，确认<b>启动器目录</b>指向官方 <code>launcher.exe</code> 所在目录，
-          <b>游戏目录</b>指向直接包含 <code>AzurPromilia.exe</code> 的文件夹；路径不对时点右侧按钮重新选择。`
+        title: '选择区服并确认两处路径',
+        html: `打开启动器的<b>启动</b>页，在顶部选择 <b>CN / Global / JP</b>（每服路径分别保存），
+          确认<b>启动器目录</b>指向官方启动器（国服／国际服为 <code>launcher.exe</code>，日服为
+          <code>AZUPRO_JP_Gamelauncher.exe</code>），<b>游戏目录</b>指向直接包含
+          <code>AzurPromilia.exe</code>（日服为 <code>AzurPromiliaJP.exe</code>）的文件夹；路径不对时点右侧按钮重新选择。`
       },
       {
         title: '通过官方启动器启动并附加',
-        html: `确认游戏已退出，点击<b>启动并附加</b>。启动器会启动官方 <code>launcher.exe</code>，
-          等待新建的 <code>AzurPromilia.exe</code> 进程并自动加载 <code>Cabbird.Core.dll</code>，
-          进程状态会自动刷新。`
+        html: `确认游戏已退出，点击<b>启动并附加</b>（日服尚未安装时按钮显示<b>打开日服启动器</b>，安装完成后刷新即可）。
+          启动器会启动官方启动器，等待新建的游戏进程（<code>AzurPromilia.exe</code> 或 <code>AzurPromiliaJP.exe</code>）
+          并自动加载 <code>Cabbird.Core.dll</code>，进程状态会自动刷新。`
       },
       {
         title: '进入游戏并同意首次使用须知',
@@ -292,7 +318,10 @@ export default {
     Cabbird.Core.dll
     cabbird.ini
     plugin-repositories.json
-    profiles\\unity-build-profiles.json
+    profiles\\
+      cn\\unity-build-profiles.json
+      global\\unity-build-profiles.json
+      jp\\unity-build-profiles.json
     plugins\\<PluginName>\\
       plugin.dll
       manifest.json`,
@@ -339,8 +368,8 @@ export default {
       },
       {
         q: '启动器里的「启动并附加」点不动？',
-        a: `请确认 <code>Cabbird\\Cabbird.Core.dll</code> 存在、启动器目录与游戏目录均已正确选择，并且当前没有正在运行的
-          <code>AzurPromilia.exe</code>（若游戏已在运行请先退出，进程列表会自动刷新）。启动器需以管理员权限运行。`
+        a: `请确认 <code>Cabbird\\Cabbird.Core.dll</code> 存在、当前所选区服（CN / Global / JP）的启动器目录与游戏目录均已正确选择，
+          并且当前没有正在运行的游戏进程（<code>AzurPromilia.exe</code> / <code>AzurPromiliaJP.exe</code>，若游戏已在运行请先退出，进程列表会自动刷新）。启动器需以管理员权限运行。`
       },
       {
         q: '日志和插件设置存在哪里？',
