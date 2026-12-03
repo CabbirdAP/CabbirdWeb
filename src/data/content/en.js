@@ -51,6 +51,7 @@ export default {
   },
 
   nav: [
+    { href: '#kibo', label: 'Kibo' },
     { href: '#features', label: 'Features' },
     { href: '#plugins', label: 'Built-in plugins' },
     { href: '#market', label: 'Community plugins' },
@@ -60,6 +61,18 @@ export default {
   ],
 
   downloads,
+
+  kibo: {
+    title: 'Kibo',
+    sub: 'Looking for an all-in-one, ready-to-use toolkit? Kibo bundles combat, movement, ESP & radar, auto pickup, puzzle solving, story tools, home farming, auto fishing, and local skin/hero trials into one unified menu — and supports one-click dual injection alongside Cabbird.',
+    highlights: [
+      'All-in-one · Ready out of the box',
+      'Combat / Exploration / Pickup / Puzzles / Home / Skins',
+      'Dual-injection compatible with Cabbird'
+    ],
+    primaryLabel: 'Download Kibo',
+    secondaryLabel: 'View on GitHub'
+  },
 
   features: {
     title: 'Core features',

@@ -50,6 +50,7 @@ export default {
   },
 
   nav: [
+    { href: '#kibo', label: 'Kibo 奇波' },
     { href: '#features', label: '特性' },
     { href: '#plugins', label: '内建插件' },
     { href: '#market', label: '第三方插件' },
@@ -59,6 +60,18 @@ export default {
   ],
 
   downloads,
+
+  kibo: {
+    title: 'Kibo 奇波',
+    sub: '想要更全、开箱即用的一体化功能？Kibo 将战斗、移动、ESP 与雷达、自动拾取、一键解谜、剧情加速、家园自动收种、自动钓鱼与本地全皮肤／角色试用整合进统一中文菜单，并支持在启动器内一键勾选与 Cabbird 同进程双注入共存。',
+    highlights: [
+      '开箱即用 · 统一中文菜单',
+      '战斗 / 探索 / 拾取 / 解谜 / 家园 / 全皮肤',
+      '支持与 Cabbird 双注入共存'
+    ],
+    primaryLabel: '下载 Kibo 奇波',
+    secondaryLabel: '查看 GitHub 仓库'
+  },
 
   features: {
     title: '核心特性',

@@ -5,10 +5,13 @@
 
 const REPO = 'https://github.com/CabbirdAP/Cabbird'
 const BLOB = `${REPO}/blob/main`
+const KIBO_REPO = 'https://github.com/CabbirdAP/Kibo'
 
 export const links = {
   repo: REPO,
   releases: `${REPO}/releases/latest`,
+  kiboRepo: KIBO_REPO,
+  kiboReleases: `${KIBO_REPO}/releases/latest`,
   issues: `${REPO}/issues`,
   discord: 'https://discord.gg/tfeh8QQ9Vy',
   license: `${BLOB}/LICENSE`,

@@ -65,6 +65,7 @@ export const install = t.install
 export const faq = t.faq
 export const docs = t.docs
 export const docCards = t.docs.cards
+export const kibo = t.kibo
 export const risk = t.risk
 export const footer = t.footer
 
