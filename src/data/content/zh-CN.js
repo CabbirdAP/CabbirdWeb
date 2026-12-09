@@ -11,7 +11,7 @@ import { downloadChannels, links } from '../links.js'
 
 const channelLabels = {
   github: { label: 'GitHub 下载', note: '官方发布页，含 runtime / sdk / tools' },
-  quark: { label: '夸克网盘', note: '提取码 G4SC' },
+  quark: { label: '夸克网盘', note: '提取码 Yegd' },
   baidu: { label: '百度网盘', note: '提取码 24kt' }
 }
 

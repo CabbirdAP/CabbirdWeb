@@ -13,7 +13,7 @@ const channelLabels = {
     label: 'Download on GitHub',
     note: 'Official release page with runtime / sdk / tools'
   },
-  quark: { label: 'Quark Drive', note: 'code G4SC' },
+  quark: { label: 'Quark Drive', note: 'code Yegd' },
   baidu: { label: 'Baidu Drive', note: 'code 24kt' }
 }
 

@@ -38,8 +38,8 @@ export const downloadChannels = [
   { key: 'github', href: links.releases },
   {
     key: 'quark',
-    href: 'https://pan.quark.cn/s/3316cb4a25e0?pwd=G4SC',
-    code: 'G4SC'
+    href: 'https://pan.quark.cn/s/2f550768bf62?pwd=Yegd',
+    code: 'Yegd'
   },
   {
     key: 'baidu',
