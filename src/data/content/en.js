@@ -33,9 +33,6 @@ export default {
     name: 'Cabbird',
     cnName: '',
     tagline: 'A stable, flexible and open plugin platform for Azur Promilia',
-    shoutout: {
-      quote: 'No big-tech fate, yet caught the big-tech disease.'
-    },
     license: 'AGPL-3.0-only'
   },
 

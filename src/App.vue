@@ -1,5 +1,4 @@
 <script setup>
-import HorrorAtmosphere from './components/HorrorAtmosphere.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import RiskNotice from './components/RiskNotice.vue'
@@ -14,7 +13,6 @@ import { ui } from './data/site.js'
 </script>
 
 <template>
-  <HorrorAtmosphere />
   <a class="skip" href="#main">{{ ui.skip }}</a>
   <SiteHeader current="home" />
   <main id="main">

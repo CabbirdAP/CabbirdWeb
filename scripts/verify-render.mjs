@@ -68,7 +68,6 @@ if (locale === 'zh') {
     [
       'grad">菜鸡',
       '蓝色星原: 旅谣',
-      '没有大厂的命，得了大厂的病。',
       '内建插件',
       '22 个面向用户的内建插件',
       '面向用户',
@@ -106,13 +105,12 @@ if (locale === 'zh') {
   } else {
     console.log('✓ 内建插件卡片 23 张（22 面向用户 + 1 开发者模式）')
   }
-  ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', '异环', '爱发电', 'Ko-fi'], '中文首页无残留文案')
+  ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', '异环', '爱发电', 'Ko-fi', '没有大厂的命', 'hero-quote', 'horror-stage'], '中文首页无残留文案')
 } else {
   ok &&= expect(
     home,
     [
       'Azur Promilia',
-      'No big-tech fate, yet caught the big-tech disease.',
       'Built-in plugins',
       '22 player-facing built-in plugins',
       'For players',
@@ -150,7 +148,7 @@ if (locale === 'zh') {
   } else {
     console.log('✓ 内建插件卡片 23 张（22 player-facing + 1 developer）')
   }
-  ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', 'Neverness', 'Afdian', 'Ko-fi'], '英文首页无残留文案')
+  ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', 'Neverness', 'Afdian', 'Ko-fi', 'No big-tech fate', 'hero-quote', 'horror-stage'], '英文首页无残留文案')
 }
 
 await server.close()
