@@ -1,7 +1,9 @@
 <script setup>
 import SantaHat from './SantaHat.vue'
 import HeroChristmasProps from './HeroChristmasProps.vue'
-import { christmasEnabled } from '../christmas.js'
+import SpringHat from './SpringHat.vue'
+import HeroSpringProps from './HeroSpringProps.vue'
+import { christmasEnabled, springEnabled } from '../season.js'
 import { asset, downloads, meta } from '../data/site.js'
 </script>
 
@@ -62,6 +64,73 @@ import { asset, downloads, meta } from '../data/site.js'
       </svg>
     </div>
 
+    <!-- 春节左右垂挂大红宫灯（宽屏显示） -->
+    <div v-else-if="springEnabled" class="cny-hero-lanterns" aria-hidden="true">
+      <svg class="cny-hero-lantern is-left" viewBox="0 0 96 196" fill="none" focusable="false">
+        <defs>
+          <radialGradient id="hl-glow-l" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff7442" stop-opacity="0.58" />
+            <stop offset="55%" stop-color="#e63946" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#e63946" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="hl-body-l" cx="38%" cy="35%" r="68%">
+            <stop offset="0%" stop-color="#ff8360" />
+            <stop offset="52%" stop-color="#e02634" />
+            <stop offset="100%" stop-color="#8f0f1c" />
+          </radialGradient>
+        </defs>
+        <line x1="48" y1="0" x2="48" y2="50" stroke="#f5c24c" stroke-width="2" opacity="0.85" />
+        <!-- 中国结小菱形 -->
+        <path d="M48 26 L56 34 L48 42 L40 34 Z" fill="#e02634" stroke="#f5c24c" stroke-width="1.6" />
+        <circle cx="48" cy="84" r="44" fill="url(#hl-glow-l)" />
+        <rect x="33" y="49" width="30" height="8" rx="3" fill="#f5c24c" />
+        <ellipse cx="48" cy="84" rx="31" ry="28" fill="url(#hl-body-l)" />
+        <ellipse cx="48" cy="84" rx="18" ry="27.5" fill="none" stroke="rgba(255, 224, 138, 0.55)" stroke-width="1.6" />
+        <line x1="48" y1="56.5" x2="48" y2="111.5" stroke="rgba(255, 224, 138, 0.5)" stroke-width="1.5" />
+        <ellipse cx="37" cy="76" rx="6" ry="11" fill="rgba(255, 244, 210, 0.28)" />
+        <rect x="34" y="110" width="28" height="7.5" rx="3" fill="#f5c24c" />
+        <!-- 垂坠金珠与流苏 -->
+        <circle cx="48" cy="123" r="4.5" fill="#f5c24c" />
+        <path
+          d="M42 128 L38 176 M45 128 L43 182 M48 128 L48 186 M51 128 L53 182 M54 128 L58 176"
+          stroke="#e63946"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <svg class="cny-hero-lantern is-right" viewBox="0 0 96 196" fill="none" focusable="false">
+        <defs>
+          <radialGradient id="hl-glow-r" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff7442" stop-opacity="0.58" />
+            <stop offset="55%" stop-color="#e63946" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#e63946" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="hl-body-r" cx="38%" cy="35%" r="68%">
+            <stop offset="0%" stop-color="#ff8360" />
+            <stop offset="52%" stop-color="#e02634" />
+            <stop offset="100%" stop-color="#8f0f1c" />
+          </radialGradient>
+        </defs>
+        <line x1="48" y1="0" x2="48" y2="56" stroke="#f5c24c" stroke-width="2" opacity="0.85" />
+        <path d="M48 32 L56 40 L48 48 L40 40 Z" fill="#e02634" stroke="#f5c24c" stroke-width="1.6" />
+        <circle cx="48" cy="90" r="44" fill="url(#hl-glow-r)" />
+        <rect x="33" y="55" width="30" height="8" rx="3" fill="#f5c24c" />
+        <ellipse cx="48" cy="90" rx="31" ry="28" fill="url(#hl-body-r)" />
+        <ellipse cx="48" cy="90" rx="18" ry="27.5" fill="none" stroke="rgba(255, 224, 138, 0.55)" stroke-width="1.6" />
+        <line x1="48" y1="62.5" x2="48" y2="117.5" stroke="rgba(255, 224, 138, 0.5)" stroke-width="1.5" />
+        <ellipse cx="37" cy="82" rx="6" ry="11" fill="rgba(255, 244, 210, 0.28)" />
+        <rect x="34" y="116" width="28" height="7.5" rx="3" fill="#f5c24c" />
+        <circle cx="48" cy="129" r="4.5" fill="#f5c24c" />
+        <path
+          d="M42 134 L38 182 M45 134 L43 188 M48 134 L48 192 M51 134 L53 188 M54 134 L58 182"
+          stroke="#e63946"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
     <div class="wrap hero-inner">
       <div class="hero-text">
         <h1>{{ meta.name }} <span v-if="meta.cnName" class="grad">{{ meta.cnName }}</span></h1>
@@ -86,8 +155,10 @@ import { asset, downloads, meta } from '../data/site.js'
       <div class="hero-art" aria-hidden="true">
         <div class="hero-art-stage">
           <HeroChristmasProps v-if="christmasEnabled" />
+          <HeroSpringProps v-else-if="springEnabled" />
           <img :src="asset('logo.png')" alt="" width="360" height="360" />
           <SantaHat v-if="christmasEnabled" variant="hero" />
+          <SpringHat v-else-if="springEnabled" variant="hero" />
         </div>
       </div>
     </div>

@@ -10,12 +10,14 @@ import FaqSection from './components/FaqSection.vue'
 import DocsSection from './components/DocsSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import ChristmasSnow from './components/ChristmasSnow.vue'
+import SpringParticles from './components/SpringParticles.vue'
 import { ui } from './data/site.js'
 </script>
 
 <template>
   <a class="skip" href="#main">{{ ui.skip }}</a>
   <ChristmasSnow />
+  <SpringParticles />
   <SiteHeader current="home" />
   <main id="main">
     <HeroSection />

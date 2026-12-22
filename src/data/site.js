@@ -48,6 +48,7 @@ export const switchCode = locale === 'en' ? 'zh' : 'en'
 export const meta = t.meta
 export const ui = t.ui
 export const christmasCopy = t.christmas
+export const springCopy = t.spring
 export const navItems = t.nav
 export const downloads = t.downloads
 export const plugins = t.plugins

@@ -1,5 +1,5 @@
 <script setup>
-import { christmasEnabled } from '../christmas.js'
+import { christmasEnabled, springEnabled } from '../season.js'
 import { asset, copyright, footer, links, meta } from '../data/site.js'
 
 const year = new Date().getFullYear()
@@ -70,6 +70,67 @@ const year = new Date().getFullYear()
         <path
           class="xmas-ridge-front"
           d="M0,84 L0,69 C220,56 440,74 700,63 C960,52 1210,72 1440,60 L1440,84 Z"
+        />
+      </svg>
+    </div>
+
+    <div v-else-if="springEnabled" class="cny-footer-ridge" aria-hidden="true">
+      <svg viewBox="0 0 1440 88" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <radialGradient id="cny-ft-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff8547" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#ff8547" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <!-- 远景祥云山峦轮廓 -->
+        <path
+          class="cny-ridge-back"
+          d="M0,88 L0,56 Q190,30 390,50 T780,44 T1150,52 T1440,38 L1440,88 Z"
+        />
+
+        <!-- 左侧中式飞檐亭阁剪影 + 挂灯 -->
+        <g class="cny-pavilion" transform="translate(150, 44)">
+          <path d="M-46,8 Q-20,4 0,-12 Q20,4 46,8 Q24,11 0,6 Q-24,11 -46,8 Z" />
+          <path d="M-32,-2 Q-14,-5 0,-18 Q14,-5 32,-2 Q16,0 0,-4 Q-16,0 -32,-2 Z" />
+          <rect x="-22" y="8" width="5" height="24" />
+          <rect x="17" y="8" width="5" height="24" />
+          <rect x="-26" y="7" width="52" height="4" />
+          <!-- 檐角小红灯笼 -->
+          <circle cx="-38" cy="15" r="9" fill="url(#cny-ft-glow)" />
+          <circle cx="38" cy="15" r="9" fill="url(#cny-ft-glow)" />
+          <ellipse cx="-38" cy="15" rx="3.4" ry="4.2" fill="#ff4d5a" />
+          <ellipse cx="38" cy="15" rx="3.4" ry="4.2" fill="#ff4d5a" />
+        </g>
+
+        <!-- 右侧中式飞檐阁楼剪影 + 挂灯 -->
+        <g class="cny-pavilion" transform="translate(1276, 46) scale(0.92)">
+          <path d="M-50,8 Q-22,3 0,-14 Q22,3 50,8 Q26,11 0,6 Q-26,11 -50,8 Z" />
+          <path d="M-34,-3 Q-14,-6 0,-20 Q14,-6 34,-3 Q16,0 0,-5 Q-16,0 -34,-3 Z" />
+          <rect x="-24" y="8" width="5" height="24" />
+          <rect x="19" y="8" width="5" height="24" />
+          <rect x="-28" y="7" width="56" height="4" />
+          <circle cx="-42" cy="15" r="9" fill="url(#cny-ft-glow)" />
+          <circle cx="42" cy="15" r="9" fill="url(#cny-ft-glow)" />
+          <ellipse cx="-42" cy="15" rx="3.4" ry="4.2" fill="#ff4d5a" />
+          <ellipse cx="42" cy="15" rx="3.4" ry="4.2" fill="#ff4d5a" />
+        </g>
+
+        <!-- 中层暖红金祥云带 -->
+        <path
+          class="cny-ridge-mid"
+          d="M0,88 L0,64 C130,48 250,50 360,64 C470,48 610,46 730,62 C860,46 1000,48 1120,64 C1230,48 1345,50 1440,60 L1440,88 Z"
+        />
+        <!-- 鎏金祥云描边线 -->
+        <path
+          class="cny-ridge-gold-line"
+          d="M0,64 C130,48 250,50 360,64 C470,48 610,46 730,62 C860,46 1000,48 1120,64 C1230,48 1345,50 1440,60"
+          fill="none"
+          stroke-width="2"
+        />
+        <!-- 与页脚底色无缝融合的前景云波 -->
+        <path
+          class="cny-ridge-front"
+          d="M0,88 L0,73 C210,60 440,76 720,67 C990,58 1230,76 1440,66 L1440,88 Z"
         />
       </svg>
     </div>

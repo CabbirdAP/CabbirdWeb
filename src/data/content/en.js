@@ -53,6 +53,12 @@ export default {
     toggleOff: 'Disable Christmas decorations'
   },
 
+  spring: {
+    toggleTitle: 'Toggle Spring Festival decorations',
+    toggleOn: 'Enable Spring Festival decorations',
+    toggleOff: 'Disable Spring Festival decorations'
+  },
+
   nav: [
     { href: '#features', label: 'Features' },
     { href: '#plugins', label: 'Built-in plugins' },

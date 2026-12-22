@@ -1,9 +1,17 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import IconDiscord from './IconDiscord.vue'
 import ChristmasLights from './ChristmasLights.vue'
 import SantaHat from './SantaHat.vue'
-import { christmasAvailable, christmasEnabled, toggleChristmas } from '../christmas.js'
+import SpringGarland from './SpringGarland.vue'
+import SpringHat from './SpringHat.vue'
+import {
+  availableSeason,
+  christmasEnabled,
+  seasonEnabled,
+  springEnabled,
+  toggleSeason
+} from '../season.js'
 import {
   asset,
   christmasCopy,
@@ -12,6 +20,7 @@ import {
   meta,
   navHref,
   navItems,
+  springCopy,
   switchCode,
   switchHref,
   switchLabel,
@@ -31,6 +40,7 @@ const progress = ref(0)
 const STORAGE_KEY = 'cabbird-theme'
 
 const sectionItems = navItems.filter((item) => item.href?.startsWith('#'))
+const seasonCopy = computed(() => (availableSeason.value === 'spring' ? springCopy : christmasCopy))
 
 function applyTheme(next) {
   theme.value = next
@@ -107,6 +117,7 @@ onBeforeUnmount(() => {
         <span class="brand-mark">
           <img :src="asset('favicon.png')" alt="" width="28" height="28" />
           <SantaHat v-if="christmasEnabled" variant="mini" />
+          <SpringHat v-else-if="springEnabled" variant="mini" />
         </span>
         <span>{{ meta.name }} <b v-if="meta.cnName">{{ meta.cnName }}</b></span>
       </a>
@@ -136,20 +147,46 @@ onBeforeUnmount(() => {
           {{ switchLabel }}
         </a>
         <button
-          v-if="christmasAvailable"
-          class="icon-btn xmas-toggle"
-          :class="{ 'is-active': christmasEnabled }"
+          v-if="availableSeason"
+          class="icon-btn season-toggle"
+          :class="{ 'is-active': seasonEnabled, [`is-${availableSeason}`]: true }"
           type="button"
-          :aria-pressed="christmasEnabled ? 'true' : 'false'"
-          :aria-label="christmasEnabled ? christmasCopy.toggleOff : christmasCopy.toggleOn"
-          :title="christmasCopy.toggleTitle"
-          @click="toggleChristmas"
+          :aria-pressed="seasonEnabled ? 'true' : 'false'"
+          :aria-label="seasonEnabled ? seasonCopy.toggleOff : seasonCopy.toggleOn"
+          :title="seasonCopy.toggleTitle"
+          @click="toggleSeason"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2v20M4.93 7.5l14.14 9M19.07 7.5l-14.14 9" />
-            <path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" />
-            <path d="M5.2 10.6 7.8 9.2 7.1 6.3M18.8 13.4l-2.6 1.4.7 2.9" />
-            <path d="M18.8 10.6 16.2 9.2l.7-2.9M5.2 13.4l2.6 1.4-.7 2.9" />
+          <svg
+            v-if="availableSeason === 'christmas'"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v18M9.6 5.4 12 7.8l2.4-2.4M9.6 18.6 12 16.2l2.4 2.4" />
+            <path d="M12 3v18M9.6 5.4 12 7.8l2.4-2.4M9.6 18.6 12 16.2l2.4 2.4" transform="rotate(60 12 12)" />
+            <path d="M12 3v18M9.6 5.4 12 7.8l2.4-2.4M9.6 18.6 12 16.2l2.4 2.4" transform="rotate(120 12 12)" />
+          </svg>
+          <svg
+            v-else
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4.5" y="2.5" width="15" height="19" rx="2.6" />
+            <path d="M4.5 8.2c3.2 3.1 11.8 3.1 15 0" />
+            <circle cx="12" cy="11" r="2.2" />
           </svg>
         </button>
         <button
@@ -178,5 +215,6 @@ onBeforeUnmount(() => {
     </div>
     <div class="progress" :style="{ width: progress + '%' }" aria-hidden="true"></div>
     <ChristmasLights v-if="christmasEnabled" />
+    <SpringGarland v-else-if="springEnabled" />
   </header>
 </template>

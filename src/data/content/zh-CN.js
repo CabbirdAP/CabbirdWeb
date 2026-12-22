@@ -52,6 +52,12 @@ export default {
     toggleOff: '关闭圣诞装饰'
   },
 
+  spring: {
+    toggleTitle: '切换春节装饰',
+    toggleOn: '开启春节装饰',
+    toggleOff: '关闭春节装饰'
+  },
+
   nav: [
     { href: '#features', label: '特性' },
     { href: '#plugins', label: '内建插件' },

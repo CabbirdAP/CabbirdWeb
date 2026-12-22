@@ -1,16 +1,22 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { christmasEnabled } from '../christmas.js'
+import { christmasEnabled, isBlankPointerDown } from '../season.js'
 
 const canvasRef = ref(null)
 
 let rafId = 0
 let flakes = []
+let clickBursts = []
+let clickRings = []
 let width = 0
 let height = 0
 let isLight = false
 let reducedMotion = false
 let gustPhase = 0
+let mouseX = -999
+let mouseY = -999
+let mouseVx = 0
+let lastMouseX = 0
 let observer = null
 let motionQuery = null
 
@@ -151,6 +157,64 @@ function drawBokehFlake(ctx, x, y, r, alpha) {
   ctx.fill()
 }
 
+/** 在点击空白处向上扇形高抛一捧雪晶与冰霜星芒，随风翻滚飘落 */
+function spawnClickBurst(x, y) {
+  const count = 18
+  const maxParticles = 380
+  if (clickBursts.length > maxParticles - count) {
+    clickBursts.splice(0, clickBursts.length - (maxParticles - count))
+  }
+  if (clickRings.length >= 16) clickRings.shift()
+
+  clickRings.push({ x, y, life: 0, maxLife: 26, maxR: 36 })
+
+  for (let i = 0; i < count; i += 1) {
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.35
+    const speed = 2.2 + Math.random() * 5.0
+    const roll = Math.random()
+    const kind = roll < 0.52 ? 'crystal' : roll < 0.78 ? 'puff' : 'star'
+    clickBursts.push({
+      kind,
+      x: x + (Math.random() - 0.5) * 28,
+      y: y + (Math.random() - 0.5) * 18,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 1.35,
+      r:
+        kind === 'crystal'
+          ? 5.2 + Math.random() * 4.8
+          : kind === 'puff'
+            ? 3.2 + Math.random() * 3.4
+            : 2.6 + Math.random() * 2.4,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.11,
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.02 + Math.random() * 0.028,
+      life: 1,
+      decay: 0.0062 + Math.random() * 0.0026,
+      alpha: 0.78 + Math.random() * 0.2,
+      tint: Math.random() < 0.28 ? 'ice' : Math.random() < 0.14 ? 'gold' : 'white'
+    })
+  }
+}
+
+function drawFourStar(ctx, x, y, r, rot) {
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.rotate(rot)
+  ctx.beginPath()
+  for (let i = 0; i < 8; i += 1) {
+    const radius = i % 2 === 0 ? r : r * 0.34
+    const a = (i * Math.PI) / 4
+    const px = Math.cos(a) * radius
+    const py = Math.sin(a) * radius
+    if (i === 0) ctx.moveTo(px, py)
+    else ctx.lineTo(px, py)
+  }
+  ctx.closePath()
+  ctx.fill()
+  ctx.restore()
+}
+
 function drawFrame(step = true) {
   const canvas = canvasRef.value
   if (!canvas) return
@@ -167,7 +231,13 @@ function drawFrame(step = true) {
     if (step) {
       f.phase += 0.015
       const windFactor = f.layer === 0 ? 0.55 : f.layer === 1 ? 0.9 : 1.35
-      f.x += f.vx + globalWind * windFactor + Math.sin(f.phase) * f.sway
+      let pushX = 0
+      const dx = f.x - mouseX
+      const dy = f.y - mouseY
+      if (dx * dx + dy * dy < 12000) {
+        pushX = mouseVx * 0.16 + (dx > 0 ? 0.18 : -0.18)
+      }
+      f.x += f.vx + globalWind * windFactor + Math.sin(f.phase) * f.sway + pushX
       f.y += f.vy
       f.rot += f.vrot
 
@@ -196,6 +266,70 @@ function drawFrame(step = true) {
       ctx.fill()
     }
   }
+
+  // 点击空白处扩散冰霜光环
+  for (let i = clickRings.length - 1; i >= 0; i -= 1) {
+    const ring = clickRings[i]
+    if (step) ring.life += 1
+    const p = ring.life / ring.maxLife
+    if (p >= 1) {
+      clickRings.splice(i, 1)
+      continue
+    }
+    const ease = 1 - (1 - p) * (1 - p)
+    const alpha = (1 - p) * (isLight ? 0.34 : 0.45)
+    ctx.save()
+    ctx.strokeStyle = isLight
+      ? `rgba(98, 148, 212, ${alpha.toFixed(3)})`
+      : `rgba(216, 238, 255, ${alpha.toFixed(3)})`
+    ctx.lineWidth = 1.6 * (1 - p * 0.5)
+    ctx.beginPath()
+    ctx.arc(ring.x, ring.y, 4 + ease * ring.maxR, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.restore()
+  }
+
+  // 点击空白处高抛撒出的雪晶与星芒（长滞空 + 轻重力 + 摆动飘落）
+  for (let i = clickBursts.length - 1; i >= 0; i -= 1) {
+    const b = clickBursts[i]
+    if (step) {
+      b.swayPhase += b.swaySpeed
+      b.vx *= 0.984
+      b.vy = Math.min(b.vy + 0.068, 2.8)
+      b.x += b.vx + Math.sin(b.swayPhase) * 0.65 + globalWind * 0.5
+      b.y += b.vy
+      b.rot += b.vrot
+      b.life -= b.decay
+    }
+    if (b.life <= 0 || b.y > height + 36) {
+      clickBursts.splice(i, 1)
+      continue
+    }
+    const alpha = b.alpha * Math.min(1, b.life * 1.4) * (isLight ? 0.92 : 0.98)
+    const color =
+      b.tint === 'gold'
+        ? isLight
+          ? `rgba(210, 146, 22, ${alpha.toFixed(3)})`
+          : `rgba(255, 224, 126, ${alpha.toFixed(3)})`
+        : b.tint === 'ice'
+          ? isLight
+            ? `rgba(74, 134, 204, ${alpha.toFixed(3)})`
+            : `rgba(148, 216, 255, ${alpha.toFixed(3)})`
+          : isLight
+            ? `rgba(104, 150, 208, ${alpha.toFixed(3)})`
+            : `rgba(245, 251, 255, ${alpha.toFixed(3)})`
+
+    if (b.kind === 'crystal') {
+      ctx.strokeStyle = color
+      drawCrystal(ctx, b.x, b.y, b.r, b.rot, true)
+    } else if (b.kind === 'star') {
+      ctx.fillStyle = color
+      drawFourStar(ctx, b.x, b.y, b.r, b.rot)
+    } else {
+      drawBokehFlake(ctx, b.x, b.y, b.r, alpha)
+    }
+  }
+  mouseVx *= 0.9
 }
 
 function tick() {
@@ -247,10 +381,25 @@ function onMotionChange(event) {
   if (!christmasEnabled.value) return
   if (reducedMotion) {
     stopLoop()
+    clickBursts = []
+    clickRings = []
     drawFrame(false)
   } else if (!document.hidden && !rafId) {
     tick()
   }
+}
+
+function onDocumentPointerDown(event) {
+  if (!christmasEnabled.value || reducedMotion || document.hidden) return
+  if (!isBlankPointerDown(event)) return
+  spawnClickBurst(event.clientX, event.clientY)
+}
+
+function onPointerMove(event) {
+  mouseVx = Math.max(-14, Math.min(14, (event.clientX - lastMouseX) * 0.22))
+  lastMouseX = event.clientX
+  mouseX = event.clientX
+  mouseY = event.clientY
 }
 
 onMounted(() => {
@@ -269,6 +418,8 @@ onMounted(() => {
 
   window.addEventListener('resize', onResize, { passive: true })
   document.addEventListener('visibilitychange', onVisibilityChange)
+  document.addEventListener('pointerdown', onDocumentPointerDown, { passive: true })
+  window.addEventListener('pointermove', onPointerMove, { passive: true })
 
   if (christmasEnabled.value) startSnow()
 })
@@ -276,10 +427,14 @@ onMounted(() => {
 watch(christmasEnabled, (enabled) => {
   if (enabled) {
     flakes = []
+    clickBursts = []
+    clickRings = []
     startSnow()
   } else {
     stopLoop()
     flakes = []
+    clickBursts = []
+    clickRings = []
   }
 })
 
@@ -289,6 +444,8 @@ onBeforeUnmount(() => {
   motionQuery?.removeEventListener?.('change', onMotionChange)
   window.removeEventListener('resize', onResize)
   document.removeEventListener('visibilitychange', onVisibilityChange)
+  document.removeEventListener('pointerdown', onDocumentPointerDown)
+  window.removeEventListener('pointermove', onPointerMove)
 })
 </script>
 

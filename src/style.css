@@ -573,16 +573,16 @@ html[data-theme="light"] .xmas-ground-front {
   fill: rgba(255, 255, 255, .96);
 }
 
-/* 顶栏圣诞开关按钮 */
-.xmas-toggle.is-active {
-  color: var(--xmas-gold);
-  border-color: color-mix(in srgb, var(--xmas-red) 55%, var(--border));
-  background: color-mix(in srgb, var(--xmas-red) 16%, var(--surface-2));
-  box-shadow: 0 0 14px -4px color-mix(in srgb, var(--xmas-red) 55%, transparent);
+/* 顶栏节日开关按钮：交互强调色统一保持 Cabbird 绿色 */
+.season-toggle.is-active {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-2));
+  box-shadow: 0 0 12px -4px color-mix(in srgb, var(--accent) 38%, transparent);
 }
-.xmas-toggle.is-active:hover {
-  color: var(--xmas-gold);
-  border-color: color-mix(in srgb, var(--xmas-gold) 68%, var(--border));
+.season-toggle.is-active:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* 顶栏滚动条：拐杖糖节日渐变 */
@@ -597,13 +597,13 @@ html[data-season="christmas"] .progress {
   );
 }
 
-/* 顶栏松枝彩灯花环 */
+/* 顶栏松枝彩灯花环（52px 高度 + SVG 径向渐变光晕，彻底避免光晕裁切硬边） */
 .xmas-lights {
   position: absolute;
   left: 0;
   right: 0;
   top: 100%;
-  height: 38px;
+  height: 52px;
   pointer-events: none;
   overflow: hidden;
 }
@@ -611,7 +611,7 @@ html[data-season="christmas"] .progress {
   display: block;
   width: 100%;
   min-width: 720px;
-  height: 38px;
+  height: 52px;
 }
 .xmas-garland-back {
   stroke: var(--xmas-pine);
@@ -623,11 +623,11 @@ html[data-season="christmas"] .progress {
 }
 .xmas-needles {
   stroke: #4aa85b;
-  opacity: .88;
+  opacity: .84;
 }
 html[data-theme="light"] .xmas-needles {
   stroke: #2c7a3e;
-  opacity: .8;
+  opacity: .76;
 }
 .xmas-berry {
   fill: var(--xmas-red-deep);
@@ -642,24 +642,19 @@ html[data-theme="light"] .xmas-needles {
   fill: rgba(255, 255, 255, .72);
 }
 .xmas-bulb-halo {
-  opacity: .42;
-  filter: blur(3.4px);
+  opacity: .9;
 }
 html[data-theme="light"] .xmas-bulb-halo {
-  opacity: .24;
+  opacity: .55;
 }
 
 .xmas-bulb-group {
   animation: xmas-twinkle 2.8s ease-in-out infinite;
 }
-.xmas-bulb-group.tone-red .xmas-bulb-glass,
-.xmas-bulb-group.tone-red .xmas-bulb-halo { fill: #ff4d5a; }
-.xmas-bulb-group.tone-gold .xmas-bulb-glass,
-.xmas-bulb-group.tone-gold .xmas-bulb-halo { fill: var(--xmas-gold); }
-.xmas-bulb-group.tone-green .xmas-bulb-glass,
-.xmas-bulb-group.tone-green .xmas-bulb-halo { fill: #7be054; }
-.xmas-bulb-group.tone-ice .xmas-bulb-glass,
-.xmas-bulb-group.tone-ice .xmas-bulb-halo { fill: var(--xmas-ice); }
+.xmas-bulb-group.tone-red .xmas-bulb-glass { fill: #ff4d5a; }
+.xmas-bulb-group.tone-gold .xmas-bulb-glass { fill: var(--xmas-gold); }
+.xmas-bulb-group.tone-green .xmas-bulb-glass { fill: #7be054; }
+.xmas-bulb-group.tone-ice .xmas-bulb-glass { fill: var(--xmas-ice); }
 
 @keyframes xmas-twinkle {
   0%, 100% { opacity: 1; }
@@ -708,12 +703,9 @@ html[data-season="christmas"] .hero-glow {
   .xmas-hero-ornaments { display: none; }
 }
 
-/* 主按钮保留原品牌绿色，仅叠加顶部蓬松积雪与柔和节日悬停光晕 */
+/* 主按钮保留原品牌绿色，仅叠加顶部蓬松积雪 */
 html[data-season="christmas"] .btn-primary {
   position: relative;
-}
-html[data-season="christmas"] .btn-primary:hover {
-  border-color: var(--xmas-gold);
 }
 html[data-season="christmas"] .btn-primary::before {
   content: "";
@@ -825,20 +817,15 @@ html[data-season="christmas"] .card::before {
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .2));
 }
 html[data-season="christmas"] .card:hover {
-  border-color: color-mix(in srgb, var(--xmas-gold) 48%, var(--border-strong));
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-strong));
 }
 html[data-season="christmas"] .card-link:hover {
-  border-color: var(--xmas-red);
+  border-color: var(--accent);
 }
 
-/* 安装步骤条（保留 ::before 的步骤编号，用 ::after 铺顶部积雪） */
+/* 安装步骤条（保留 ::before 的绿色步骤编号，用 ::after 铺顶部积雪） */
 html[data-season="christmas"] .steps li {
   border-top-color: rgba(244, 248, 255, .48);
-}
-html[data-season="christmas"] .steps li::before {
-  color: #fff6e8;
-  background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-deep));
-  border-color: color-mix(in srgb, var(--xmas-gold) 55%, var(--xmas-red));
 }
 html[data-season="christmas"] .steps li::after {
   content: "";
@@ -863,7 +850,7 @@ html[data-theme="light"][data-season="christmas"] .plugin {
   box-shadow: inset 0 5px 10px -6px rgba(154, 186, 224, .35);
 }
 html[data-season="christmas"] .plugin:hover {
-  border-color: color-mix(in srgb, var(--xmas-gold) 45%, var(--border-strong));
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-strong));
   border-top-color: rgba(255, 255, 255, .85);
 }
 
@@ -938,5 +925,336 @@ html[data-theme="light"] .xmas-ridge-snow {
 
 @media (prefers-reduced-motion: reduce) {
   .xmas-bulb-group,
-  .xmas-ornament { animation: none; }
+  .xmas-ornament,
+  .cny-lantern-item,
+  .cny-hero-lantern { animation: none; }
+}
+
+/* ===========================================================
+   中国春节限定装饰（仅每年农历大年初一前一周至大年初九启用）
+   =========================================================== */
+
+html[data-season="spring"] {
+  --cny-red: #e63946;
+  --cny-red-deep: #a81523;
+  --cny-gold: #f5c24c;
+  --cny-gold-soft: #ffe399;
+  --cny-trim-wide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 14' preserveAspectRatio='none'%3E%3Cpath d='M0,6 L360,6' stroke='%23e63946' stroke-width='2.6'/%3E%3Cpath d='M0,8.5 Q45,1.5 90,8.5 T180,8.5 T270,8.5 T360,8.5' fill='none' stroke='%23f5c24c' stroke-width='1.8'/%3E%3Ccircle cx='90' cy='6' r='2.6' fill='%23ffe399'/%3E%3Ccircle cx='180' cy='6' r='3.1' fill='%23f5c24c'/%3E%3Ccircle cx='270' cy='6' r='2.6' fill='%23ffe399'/%3E%3C/svg%3E");
+  --cny-knot-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v2.4M12 19.6V22M9.5 21l-1 1.4M14.5 21l1 1.4' stroke='%23f5c24c' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='8.5' y='4.2' width='7' height='2.2' rx='1' fill='%23f5c24c'/%3E%3Cellipse cx='12' cy='12' rx='7' ry='5.8' fill='%23e63946'/%3E%3Cellipse cx='12' cy='12' rx='3.8' ry='5.6' fill='none' stroke='%23ffe399' stroke-width='1.1'/%3E%3Crect x='8.8' y='17.4' width='6.4' height='2.1' rx='1' fill='%23f5c24c'/%3E%3C/svg%3E");
+}
+
+html[data-theme="light"][data-season="spring"] {
+  --cny-red: #cc2534;
+  --cny-red-deep: #961422;
+  --cny-gold: #c9860e;
+  --cny-gold-soft: #e6a92e;
+}
+
+/* 春节红金暖意背景氛围光 */
+html[data-season="spring"] body {
+  background-image:
+    radial-gradient(960px 520px at 14% 0%, rgba(230, 57, 70, .14), transparent 72%),
+    radial-gradient(860px 480px at 88% 4%, rgba(245, 194, 76, .11), transparent 72%);
+  background-attachment: fixed;
+}
+html[data-theme="light"][data-season="spring"] body {
+  background-image:
+    radial-gradient(960px 500px at 14% 0%, rgba(204, 37, 52, .08), transparent 72%),
+    radial-gradient(860px 460px at 88% 4%, rgba(214, 146, 18, .08), transparent 72%);
+}
+
+/* 全屏洒金箔 / 红梅 / 礼花层 */
+.cny-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* 视口底部祥云鎏金边沿 */
+.cny-ground-clouds {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  z-index: 59;
+  pointer-events: none;
+  filter: drop-shadow(0 -4px 12px rgba(230, 57, 70, .26));
+}
+.cny-ground-clouds svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cny-cloud-back {
+  fill: rgba(245, 194, 76, .42);
+}
+.cny-cloud-front {
+  fill: rgba(210, 38, 52, .86);
+}
+html[data-theme="light"] .cny-cloud-back {
+  fill: rgba(235, 174, 52, .5);
+}
+html[data-theme="light"] .cny-cloud-front {
+  fill: rgba(204, 37, 52, .78);
+}
+
+/* 顶栏进度条：锦缎红金渐变 */
+html[data-season="spring"] .progress {
+  height: 3px;
+  background: linear-gradient(90deg, var(--cny-red-deep), var(--cny-red) 38%, var(--cny-gold) 74%, var(--cny-red));
+}
+
+/* 顶栏红灯笼金丝挂饰 */
+.cny-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 62px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cny-garland-svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: 62px;
+}
+.cny-cord-back {
+  stroke: #b81d2b;
+  opacity: .9;
+}
+.cny-cord-front {
+  stroke: #f7cc5c;
+  opacity: .95;
+}
+.cny-lantern-halo {
+  opacity: .92;
+}
+html[data-theme="light"] .cny-lantern-halo {
+  opacity: .56;
+}
+.cny-lantern-item {
+  animation: cny-lantern-glow 3.4s ease-in-out infinite;
+}
+@keyframes cny-lantern-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .76; }
+}
+
+/* 首屏春节氛围与左右垂挂大宫灯 */
+html[data-season="spring"] .hero {
+  padding-top: clamp(3.3rem, 6vw, 4.4rem);
+  padding-bottom: clamp(2.2rem, 3.8vw, 2.8rem);
+}
+html[data-season="spring"] .hero-glow {
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--cny-red) 32%, transparent), transparent 72%) 24% 30% / 580px 580px no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--cny-gold) 28%, transparent), transparent 72%) 62% 28% / 560px 560px no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent) 18%, transparent), transparent 72%) 80% 56% / 480px 480px no-repeat;
+}
+
+.cny-hero-lanterns {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cny-hero-lantern {
+  position: absolute;
+  top: 4px;
+  width: 88px;
+  height: auto;
+  transform-origin: 50% 0%;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35));
+  animation: xmas-sway 5.2s ease-in-out infinite;
+}
+.cny-hero-lantern.is-left {
+  left: clamp(8px, 2.6vw, 46px);
+}
+.cny-hero-lantern.is-right {
+  right: clamp(8px, 2.6vw, 46px);
+  animation-delay: -2.2s;
+}
+@media (max-width: 1080px) {
+  .cny-hero-lanterns { display: none; }
+}
+
+/* 主按钮保持原品牌绿色 */
+html[data-season="spring"] .btn-primary {
+  position: relative;
+}
+
+/* 菜鸡徽标中式瓜皮帽 + 脚下祥云底座/红包元宝/年桔红梅 */
+html[data-season="spring"] .hero-art-stage {
+  padding-bottom: 10%;
+}
+html[data-season="spring"] .hero-art img {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 24px 48px rgba(230, 57, 70, .24)) drop-shadow(0 12px 26px rgba(245, 194, 76, .22));
+}
+.cny-hero-props {
+  position: absolute;
+  left: -9%;
+  bottom: -2%;
+  width: 118%;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .34));
+}
+.cny-hat {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+  z-index: 4;
+  transform-origin: 50% 70%;
+}
+.cny-hat.is-hero {
+  top: 13.8%;
+  left: 25.5%;
+  width: 44%;
+  height: auto;
+  transform: rotate(-8.5deg);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .3));
+}
+.cny-hat.is-mini {
+  top: -0.5px;
+  left: 5.5px;
+  width: 16px;
+  height: auto;
+  transform: rotate(-8.5deg);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+}
+
+/* 各小节标题：精致红灯笼点缀 */
+html[data-season="spring"] .section-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+html[data-season="spring"] .section-head h2::before {
+  content: "";
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  background: var(--cny-knot-icon) center / contain no-repeat;
+}
+
+html[data-season="spring"] .section + .section {
+  border-top-color: color-mix(in srgb, var(--cny-gold) 26%, var(--border));
+}
+
+/* ---- 红金祥云饰边：公告栏 / 特性与文档卡片 / 安装步骤条 / 插件卡 ---- */
+
+html[data-season="spring"] .notice {
+  position: relative;
+  margin-top: 1.4rem;
+  border-top-color: color-mix(in srgb, var(--cny-gold) 52%, var(--border));
+}
+html[data-season="spring"] .notice::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -7px;
+  height: 14px;
+  background: var(--cny-trim-wide) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+html[data-season="spring"] .card {
+  position: relative;
+  border-color: color-mix(in srgb, var(--cny-gold) 22%, var(--border));
+  box-shadow: var(--shadow), inset 0 1px 0 color-mix(in srgb, var(--cny-gold) 24%, transparent);
+}
+html[data-season="spring"] .card::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -7px;
+  height: 13px;
+  background: var(--cny-trim-wide) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+html[data-season="spring"] .card:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-strong));
+}
+html[data-season="spring"] .card-link:hover {
+  border-color: var(--accent);
+}
+
+/* 安装步骤条：保留绿色步骤编号，顶部加红金祥云饰边 */
+html[data-season="spring"] .steps li {
+  border-color: color-mix(in srgb, var(--cny-gold) 22%, var(--border));
+}
+html[data-season="spring"] .steps li::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: -7px;
+  height: 13px;
+  background: var(--cny-trim-wide) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* 插件卡、表格与 FAQ：暖金朱红顶边 */
+html[data-season="spring"] .plugin,
+html[data-season="spring"] .table-wrap,
+html[data-season="spring"] .faq details {
+  border-top: 2px solid color-mix(in srgb, var(--cny-gold) 56%, var(--cny-red));
+}
+html[data-season="spring"] .plugin:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-strong));
+  border-top-color: color-mix(in srgb, var(--cny-gold) 72%, var(--accent));
+}
+
+/* 页脚中式飞檐亭阁与祥云灯笼轮廓 */
+html[data-season="spring"] .footer {
+  margin-top: 5.8rem;
+  border-top-color: transparent;
+  padding-bottom: 2.8rem;
+}
+.cny-footer-ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 88px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cny-footer-ridge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cny-ridge-back {
+  fill: color-mix(in srgb, var(--cny-red) 16%, var(--bg-soft));
+}
+.cny-pavilion {
+  fill: color-mix(in srgb, var(--cny-red-deep) 56%, var(--bg-soft));
+}
+.cny-ridge-mid {
+  fill: color-mix(in srgb, var(--cny-red) 34%, var(--bg-soft));
+}
+.cny-ridge-gold-line {
+  stroke: color-mix(in srgb, var(--cny-gold) 78%, transparent);
+}
+.cny-ridge-front {
+  fill: var(--bg-soft);
+}
+html[data-theme="light"] .cny-ridge-back {
+  fill: #f9e4e2;
+}
+html[data-theme="light"] .cny-pavilion {
+  fill: #a8202c;
+}
+html[data-theme="light"] .cny-ridge-mid {
+  fill: #efc5c0;
 }
