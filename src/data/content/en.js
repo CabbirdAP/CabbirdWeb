@@ -47,6 +47,12 @@ export default {
     discordTitle: 'Join the Cabbird Discord community'
   },
 
+  christmas: {
+    toggleTitle: 'Toggle Christmas decorations',
+    toggleOn: 'Enable Christmas decorations',
+    toggleOff: 'Disable Christmas decorations'
+  },
+
   nav: [
     { href: '#features', label: 'Features' },
     { href: '#plugins', label: 'Built-in plugins' },

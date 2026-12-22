@@ -46,6 +46,12 @@ export default {
     discordTitle: '加入 Cabbird Discord 社区'
   },
 
+  christmas: {
+    toggleTitle: '切换圣诞装饰',
+    toggleOn: '开启圣诞装饰',
+    toggleOff: '关闭圣诞装饰'
+  },
+
   nav: [
     { href: '#features', label: '特性' },
     { href: '#plugins', label: '内建插件' },

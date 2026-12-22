@@ -9,11 +9,13 @@ import InstallSection from './components/InstallSection.vue'
 import FaqSection from './components/FaqSection.vue'
 import DocsSection from './components/DocsSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import ChristmasSnow from './components/ChristmasSnow.vue'
 import { ui } from './data/site.js'
 </script>
 
 <template>
   <a class="skip" href="#main">{{ ui.skip }}</a>
+  <ChristmasSnow />
   <SiteHeader current="home" />
   <main id="main">
     <HeroSection />

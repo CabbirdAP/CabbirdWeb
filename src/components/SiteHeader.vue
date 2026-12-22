@@ -1,8 +1,12 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import IconDiscord from './IconDiscord.vue'
+import ChristmasLights from './ChristmasLights.vue'
+import SantaHat from './SantaHat.vue'
+import { christmasAvailable, christmasEnabled, toggleChristmas } from '../christmas.js'
 import {
   asset,
+  christmasCopy,
   entry,
   links,
   meta,
@@ -100,7 +104,10 @@ onBeforeUnmount(() => {
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" :href="entry('home')">
-        <img :src="asset('favicon.png')" alt="" width="28" height="28" />
+        <span class="brand-mark">
+          <img :src="asset('favicon.png')" alt="" width="28" height="28" />
+          <SantaHat v-if="christmasEnabled" variant="mini" />
+        </span>
         <span>{{ meta.name }} <b v-if="meta.cnName">{{ meta.cnName }}</b></span>
       </a>
 
@@ -129,6 +136,23 @@ onBeforeUnmount(() => {
           {{ switchLabel }}
         </a>
         <button
+          v-if="christmasAvailable"
+          class="icon-btn xmas-toggle"
+          :class="{ 'is-active': christmasEnabled }"
+          type="button"
+          :aria-pressed="christmasEnabled ? 'true' : 'false'"
+          :aria-label="christmasEnabled ? christmasCopy.toggleOff : christmasCopy.toggleOn"
+          :title="christmasCopy.toggleTitle"
+          @click="toggleChristmas"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M4.93 7.5l14.14 9M19.07 7.5l-14.14 9" />
+            <path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" />
+            <path d="M5.2 10.6 7.8 9.2 7.1 6.3M18.8 13.4l-2.6 1.4.7 2.9" />
+            <path d="M18.8 10.6 16.2 9.2l.7-2.9M5.2 13.4l2.6 1.4-.7 2.9" />
+          </svg>
+        </button>
+        <button
           v-if="themeToggle"
           class="icon-btn"
           type="button"
@@ -153,5 +177,6 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="progress" :style="{ width: progress + '%' }" aria-hidden="true"></div>
+    <ChristmasLights v-if="christmasEnabled" />
   </header>
 </template>

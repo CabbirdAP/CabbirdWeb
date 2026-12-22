@@ -148,6 +148,7 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
 .brand:hover { text-decoration: none; }
 .brand b { color: var(--accent); font-weight: 650; }
 .brand img { border-radius: 6px; }
+.brand-mark { position: relative; display: inline-flex; align-items: center; flex: none; }
 
 .nav { display: flex; gap: .25rem; margin-left: auto; flex-wrap: wrap; }
 .nav a {
@@ -262,10 +263,14 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
 /* ---------- 首屏主视觉：Cabbird 标志 ---------- */
 
 .hero-art { display: grid; place-items: center; }
-.hero-art img {
-  width: 100%; max-width: 380px; border-radius: 24px;
-  filter: drop-shadow(0 30px 60px rgba(130, 209, 86, .22));
+.hero-art-stage {
+  position: relative;
+  width: 100%; max-width: 380px;
   animation: float 9s ease-in-out infinite;
+}
+.hero-art img {
+  width: 100%; border-radius: 24px;
+  filter: drop-shadow(0 30px 60px rgba(130, 209, 86, .22));
 }
 @keyframes float {
   0%, 100% { transform: translateY(-6px) rotate(-1deg); }
@@ -273,7 +278,7 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-art img { animation: none; }
+  .hero-art-stage { animation: none; }
 }
 
 /* ---------------- Sections ---------------- */
@@ -438,6 +443,7 @@ tbody td b { color: var(--text); font-weight: 600; }
 /* ---------------- Footer ---------------- */
 
 .footer {
+  position: relative;
   margin-top: 2rem;
   border-top: 1px solid var(--border);
   background: var(--bg-soft);
@@ -464,7 +470,7 @@ tbody td b { color: var(--text); font-weight: 600; }
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; gap: 1.6rem; }
   .hero-art { order: -1; }
-  .hero-art img { max-width: 200px; }
+  .hero-art-stage { max-width: 200px; }
   .nav { display: none; }
   .topbar-inner { justify-content: space-between; }
   .topbar-actions { margin-left: auto; }
@@ -472,6 +478,8 @@ tbody td b { color: var(--text); font-weight: 600; }
 
 @media (max-width: 560px) {
   body { font-size: 15px; }
+  .topbar-inner { gap: .6rem; }
+  .topbar-actions { gap: .35rem; }
   .cta .btn { flex: 1 1 auto; }
   /* 顶栏放不下「图标 + Discord」四个控件时只留图标，标题栏不折行 */
   .btn-discord-text { display: none; }
@@ -481,4 +489,454 @@ tbody td b { color: var(--text); font-weight: 600; }
   .plugin p { display: block; -webkit-line-clamp: unset; overflow: visible; }
   .steps li { padding-left: 2.9rem; }
   .footer-links { gap: 1.6rem; }
+}
+
+/* ===========================================================
+   圣诞节限定装饰（仅每年 12 月 18 日 ~ 次年 1 月 1 日启用）
+   =========================================================== */
+
+html[data-season="christmas"] {
+  --xmas-red: #e63946;
+  --xmas-red-deep: #b81d2b;
+  --xmas-gold: #f5c24c;
+  --xmas-green: #6bc94a;
+  --xmas-pine: #256b38;
+  --xmas-pine-hi: #398f4d;
+  --xmas-ice: #8bd3ff;
+  --xmas-snow: #f4f8ff;
+  --xmas-snow-shade: #cadbf2;
+  /* 通用有机波浪积雪帽 SVG（铺在卡片 / 公告栏 / 步骤条 / 按钮顶部） */
+  --xmas-snowcap-wide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 22' preserveAspectRatio='none'%3E%3Cpath d='M0,9 C24,2 56,1 92,4 C126,7 152,1 196,3 C238,5 276,1 316,4 C338,6 352,6 360,9 L360,13 C346,18 334,11 318,14 C298,18 286,21 268,14 C248,11 232,19 210,15 C188,12 172,20 148,14 C126,11 108,19 84,15 C60,11 44,18 24,14 C12,12 5,15 0,13 Z' fill='%23cadbf2'/%3E%3Cpath d='M0,8 C26,1 58,0 94,3 C128,6 154,0 198,2 C240,4 278,0 318,3 C340,5 352,5 360,8 L360,10 C346,15 334,8 318,11 C298,15 286,18 268,11 C248,8 232,16 210,12 C188,9 172,17 148,11 C126,8 108,16 84,12 C60,8 44,15 24,11 C12,9 5,12 0,10 Z' fill='%23f6faff'/%3E%3C/svg%3E");
+  --xmas-snowcap-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 20' preserveAspectRatio='none'%3E%3Cpath d='M0,8 C22,1 54,0 88,3 C122,6 156,0 192,3 C214,5 228,5 240,8 L240,12 C226,17 212,10 194,13 C172,18 156,11 134,14 C112,18 96,10 74,14 C50,18 34,11 16,14 C7,15 3,13 0,11 Z' fill='%23cadbf2'/%3E%3Cpath d='M0,7 C24,0 56,0 90,3 C124,5 158,0 194,2 C216,4 228,4 240,7 L240,9 C226,14 212,7 194,10 C172,15 156,8 134,11 C112,15 96,7 74,11 C50,15 34,8 16,11 C7,12 3,10 0,8 Z' fill='%23f7fbff'/%3E%3C/svg%3E");
+  --xmas-holly-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 13C9 9.6 4.8 9 2.2 11c1.5 1.6 1.5 3.6-.2 5.2 3.1.9 7-.2 10-3.2Z' fill='%2359b842'/%3E%3Cpath d='M12 13c3-3.4 7.2-4 9.8-2-1.5 1.6-1.5 3.6.2 5.2-3.1.9-7-.2-10-3.2Z' fill='%233b9430'/%3E%3Ccircle cx='12' cy='14.6' r='2.4' fill='%23e63946'/%3E%3Ccircle cx='9.8' cy='11.8' r='2' fill='%23f25c66'/%3E%3Ccircle cx='14.2' cy='11.8' r='2' fill='%23c82333'/%3E%3C/svg%3E");
+}
+
+html[data-theme="light"][data-season="christmas"] {
+  --xmas-red: #c92634;
+  --xmas-red-deep: #9e1724;
+  --xmas-gold: #c9820c;
+  --xmas-green: #2e7d20;
+  --xmas-pine: #246836;
+  --xmas-pine-hi: #3a8b4d;
+  --xmas-ice: #2e86c1;
+  --xmas-snow: #ffffff;
+  --xmas-snow-shade: #b9cfe9;
+}
+
+/* 圣诞季整体冬夜冷暖氛围底光 */
+html[data-season="christmas"] body {
+  background-image:
+    radial-gradient(900px 480px at 14% 0%, rgba(230, 57, 70, .09), transparent 72%),
+    radial-gradient(860px 460px at 86% 6%, rgba(45, 134, 68, .12), transparent 72%);
+  background-attachment: fixed;
+}
+html[data-theme="light"][data-season="christmas"] body {
+  background-image:
+    radial-gradient(900px 460px at 14% 0%, rgba(201, 38, 52, .06), transparent 72%),
+    radial-gradient(860px 460px at 86% 6%, rgba(46, 125, 32, .07), transparent 72%);
+}
+
+/* 全屏多层飘雪层：不拦截点击，位于顶栏下方 */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* 视口底部常驻厚积雪边沿 */
+.xmas-ground-snow {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32px;
+  z-index: 59;
+  pointer-events: none;
+  filter: drop-shadow(0 -4px 12px rgba(178, 210, 250, .25));
+}
+.xmas-ground-snow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.xmas-ground-back {
+  fill: rgba(202, 222, 248, .55);
+}
+.xmas-ground-front {
+  fill: rgba(244, 249, 255, .92);
+}
+html[data-theme="light"] .xmas-ground-back {
+  fill: rgba(182, 206, 236, .6);
+}
+html[data-theme="light"] .xmas-ground-front {
+  fill: rgba(255, 255, 255, .96);
+}
+
+/* 顶栏圣诞开关按钮 */
+.xmas-toggle.is-active {
+  color: var(--xmas-gold);
+  border-color: color-mix(in srgb, var(--xmas-red) 55%, var(--border));
+  background: color-mix(in srgb, var(--xmas-red) 16%, var(--surface-2));
+  box-shadow: 0 0 14px -4px color-mix(in srgb, var(--xmas-red) 55%, transparent);
+}
+.xmas-toggle.is-active:hover {
+  color: var(--xmas-gold);
+  border-color: color-mix(in srgb, var(--xmas-gold) 68%, var(--border));
+}
+
+/* 顶栏滚动条：拐杖糖节日渐变 */
+html[data-season="christmas"] .progress {
+  height: 3px;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--xmas-red) 0 10px,
+    #fff6ea 10px 15px,
+    var(--xmas-green) 15px 25px,
+    var(--xmas-gold) 25px 30px
+  );
+}
+
+/* 顶栏松枝彩灯花环 */
+.xmas-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 38px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.xmas-lights-svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: 38px;
+}
+.xmas-garland-back {
+  stroke: var(--xmas-pine);
+  opacity: .92;
+}
+.xmas-garland-front {
+  stroke: var(--xmas-pine-hi);
+  opacity: .95;
+}
+.xmas-needles {
+  stroke: #4aa85b;
+  opacity: .88;
+}
+html[data-theme="light"] .xmas-needles {
+  stroke: #2c7a3e;
+  opacity: .8;
+}
+.xmas-berry {
+  fill: var(--xmas-red-deep);
+}
+.xmas-berry-hi {
+  fill: var(--xmas-red);
+}
+.xmas-bulb-cap {
+  fill: #2e3834;
+}
+.xmas-bulb-shine {
+  fill: rgba(255, 255, 255, .72);
+}
+.xmas-bulb-halo {
+  opacity: .42;
+  filter: blur(3.4px);
+}
+html[data-theme="light"] .xmas-bulb-halo {
+  opacity: .24;
+}
+
+.xmas-bulb-group {
+  animation: xmas-twinkle 2.8s ease-in-out infinite;
+}
+.xmas-bulb-group.tone-red .xmas-bulb-glass,
+.xmas-bulb-group.tone-red .xmas-bulb-halo { fill: #ff4d5a; }
+.xmas-bulb-group.tone-gold .xmas-bulb-glass,
+.xmas-bulb-group.tone-gold .xmas-bulb-halo { fill: var(--xmas-gold); }
+.xmas-bulb-group.tone-green .xmas-bulb-glass,
+.xmas-bulb-group.tone-green .xmas-bulb-halo { fill: #7be054; }
+.xmas-bulb-group.tone-ice .xmas-bulb-glass,
+.xmas-bulb-group.tone-ice .xmas-bulb-halo { fill: var(--xmas-ice); }
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .52; }
+}
+
+/* 首屏圣诞氛围与两侧垂坠圣诞球 */
+html[data-season="christmas"] .hero {
+  padding-top: clamp(2.85rem, 5.4vw, 3.95rem);
+  padding-bottom: clamp(2.2rem, 3.8vw, 2.8rem);
+}
+html[data-season="christmas"] .hero-glow {
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--xmas-red) 28%, transparent), transparent 72%) 22% 30% / 560px 560px no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%) 56% 42% / 620px 620px no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--xmas-gold) 24%, transparent), transparent 72%) 80% 24% / 520px 520px no-repeat;
+}
+
+.xmas-hero-ornaments {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.xmas-ornament {
+  position: absolute;
+  top: 0;
+  width: 84px;
+  height: auto;
+  transform-origin: 50% 0%;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35));
+  animation: xmas-sway 5.5s ease-in-out infinite;
+}
+.xmas-ornament.is-left {
+  left: clamp(8px, 2.6vw, 48px);
+}
+.xmas-ornament.is-right {
+  right: clamp(8px, 2.6vw, 48px);
+  animation-delay: -2.4s;
+}
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+@media (max-width: 1080px) {
+  .xmas-hero-ornaments { display: none; }
+}
+
+/* 主按钮保留原品牌绿色，仅叠加顶部蓬松积雪与柔和节日悬停光晕 */
+html[data-season="christmas"] .btn-primary {
+  position: relative;
+}
+html[data-season="christmas"] .btn-primary:hover {
+  border-color: var(--xmas-gold);
+}
+html[data-season="christmas"] .btn-primary::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: -5px;
+  height: 11px;
+  background: var(--xmas-snowcap-card) center top / 100% 100% no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25));
+}
+
+/* 菜鸡徽标圣诞帽 + 脚下积雪/圣诞树/礼物盒 */
+html[data-season="christmas"] .hero-art-stage {
+  padding-bottom: 10%;
+}
+html[data-season="christmas"] .hero-art img {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 24px 48px rgba(230, 57, 70, .20)) drop-shadow(0 12px 28px rgba(130, 209, 86, .24));
+}
+.xmas-hero-props {
+  position: absolute;
+  left: -9%;
+  bottom: -2%;
+  width: 118%;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .32));
+}
+.xmas-santa-hat {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+  z-index: 4;
+  transform-origin: 41.1% 67.4%;
+}
+.xmas-santa-hat.is-hero {
+  top: 10.6%;
+  left: 26.1%;
+  width: 52%;
+  height: auto;
+  transform: rotate(-8.5deg);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .28));
+}
+.xmas-santa-hat.is-mini {
+  top: -1px;
+  left: 5.5px;
+  width: 18px;
+  height: auto;
+  transform: rotate(-8.5deg);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+}
+
+/* 各小节标题：冬青叶红果点缀 */
+html[data-season="christmas"] .section-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+html[data-season="christmas"] .section-head h2::before {
+  content: "";
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  background: var(--xmas-holly-icon) center / contain no-repeat;
+}
+
+/* 分隔线霜雪光泽 */
+html[data-season="christmas"] .section + .section {
+  border-top-color: color-mix(in srgb, var(--xmas-snow-shade) 24%, var(--border));
+}
+
+/* ---- 真实积雪堆：公告栏 / 特性与文档卡片 / 安装步骤条 / 插件卡 ---- */
+
+html[data-season="christmas"] .notice {
+  position: relative;
+  margin-top: 1.5rem;
+  border-top-color: rgba(244, 248, 255, .55);
+}
+html[data-season="christmas"] .notice::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: -9px;
+  height: 18px;
+  background: var(--xmas-snowcap-wide) center top / 100% 100% no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .22));
+}
+
+html[data-season="christmas"] .card {
+  position: relative;
+  border-top-color: rgba(244, 248, 255, .48);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+html[data-season="christmas"] .card::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -8px;
+  height: 16px;
+  background: var(--xmas-snowcap-card) center top / 100% 100% no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .2));
+}
+html[data-season="christmas"] .card:hover {
+  border-color: color-mix(in srgb, var(--xmas-gold) 48%, var(--border-strong));
+}
+html[data-season="christmas"] .card-link:hover {
+  border-color: var(--xmas-red);
+}
+
+/* 安装步骤条（保留 ::before 的步骤编号，用 ::after 铺顶部积雪） */
+html[data-season="christmas"] .steps li {
+  border-top-color: rgba(244, 248, 255, .48);
+}
+html[data-season="christmas"] .steps li::before {
+  color: #fff6e8;
+  background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-deep));
+  border-color: color-mix(in srgb, var(--xmas-gold) 55%, var(--xmas-red));
+}
+html[data-season="christmas"] .steps li::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: -7px;
+  height: 15px;
+  background: var(--xmas-snowcap-wide) center top / 100% 100% no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .2));
+}
+
+/* 内建插件卡片：清爽顶部覆雪霜边 */
+html[data-season="christmas"] .plugin {
+  position: relative;
+  border-top: 2px solid rgba(235, 245, 255, .52);
+  box-shadow: inset 0 4px 10px -6px rgba(220, 238, 255, .36);
+}
+html[data-theme="light"][data-season="christmas"] .plugin {
+  border-top: 2px solid #c3d7ee;
+  box-shadow: inset 0 5px 10px -6px rgba(154, 186, 224, .35);
+}
+html[data-season="christmas"] .plugin:hover {
+  border-color: color-mix(in srgb, var(--xmas-gold) 45%, var(--border-strong));
+  border-top-color: rgba(255, 255, 255, .85);
+}
+
+/* 表格与 FAQ 顶部霜雪边 */
+html[data-season="christmas"] .table-wrap,
+html[data-season="christmas"] .faq details {
+  border-top: 2px solid rgba(232, 243, 255, .48);
+}
+html[data-theme="light"][data-season="christmas"] .table-wrap,
+html[data-theme="light"][data-season="christmas"] .faq details {
+  border-top-color: #c3d7ee;
+}
+
+/* 浅色模式下给卡片积雪增加柔和投影，保证白色积雪在浅底上轮廓清晰 */
+html[data-theme="light"][data-season="christmas"] .notice::before,
+html[data-theme="light"][data-season="christmas"] .card::before,
+html[data-theme="light"][data-season="christmas"] .steps li::after {
+  filter: drop-shadow(0 2px 3px rgba(90, 122, 162, .26));
+}
+
+/* 页脚厚积雪丘陵与圣诞树群 */
+html[data-season="christmas"] .footer {
+  margin-top: 5.5rem;
+  border-top-color: transparent;
+  padding-bottom: 2.8rem;
+}
+.xmas-footer-ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 84px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.xmas-footer-ridge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.xmas-ridge-back {
+  fill: color-mix(in srgb, #9ec5f0 16%, var(--bg-soft));
+}
+.xmas-pine-body {
+  fill: #246836;
+}
+.xmas-pine-snow {
+  fill: #f4f9ff;
+}
+.xmas-tree-star {
+  fill: #ffd859;
+  filter: drop-shadow(0 0 4px rgba(255, 216, 89, .85));
+}
+.xmas-tree-dot.is-red {
+  fill: #ff4d5a;
+}
+.xmas-tree-dot.is-gold {
+  fill: #ffd257;
+}
+.xmas-ridge-snow {
+  fill: #e8f1fc;
+}
+.xmas-ridge-front {
+  fill: var(--bg-soft);
+}
+html[data-theme="light"] .xmas-ridge-back {
+  fill: #dbe8f6;
+}
+html[data-theme="light"] .xmas-ridge-snow {
+  fill: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb-group,
+  .xmas-ornament { animation: none; }
 }
