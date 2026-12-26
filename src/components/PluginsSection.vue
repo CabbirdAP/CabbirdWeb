@@ -4,17 +4,41 @@ import { plugins, pluginsSection } from '../data/site.js'
 
 /** 分组展示顺序取自字典：面向用户 + 开发者模式 */
 const GROUP_ORDER = Object.keys(pluginsSection.groups)
+const CATEGORY_KEYS = Object.keys(pluginsSection.categories)
 
 const query = ref('')
+const activeCategory = ref('all')
 
 const normalized = plugins.map((plugin) => ({
   ...plugin,
   haystack: `${plugin.name} ${plugin.text} ${plugin.tags}`.toLowerCase()
 }))
 
+const categoryCounts = computed(() => {
+  const counts = { all: normalized.length }
+  for (const key of CATEGORY_KEYS) {
+    if (key !== 'all') counts[key] = 0
+  }
+  for (const plugin of normalized) {
+    counts[plugin.category] = (counts[plugin.category] ?? 0) + 1
+  }
+  return counts
+})
+
+const categoryTabs = computed(() =>
+  CATEGORY_KEYS.map((key) => ({
+    key,
+    label: pluginsSection.categories[key],
+    count: categoryCounts.value[key] ?? 0
+  })).filter((tab) => tab.key === 'all' || tab.count > 0)
+)
+
 const groups = computed(() => {
   const tokens = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  const matches = (plugin) => !tokens.length || tokens.every((token) => plugin.haystack.includes(token))
+  const matches = (plugin) => {
+    if (activeCategory.value !== 'all' && plugin.category !== activeCategory.value) return false
+    return !tokens.length || tokens.every((token) => plugin.haystack.includes(token))
+  }
 
   return GROUP_ORDER.map((key) => {
     const all = normalized.filter((plugin) => plugin.group === key)
@@ -25,7 +49,7 @@ const groups = computed(() => {
       total: all.length,
       items: all.filter(matches)
     }
-  }).filter((group) => group.total > 0 && (group.items.length || !tokens.length))
+  }).filter((group) => group.total > 0 && (group.items.length || (!tokens.length && activeCategory.value === 'all')))
 })
 
 const total = normalized.length
@@ -49,6 +73,22 @@ const shown = computed(() => groups.value.reduce((sum, group) => sum + group.ite
         @keydown.esc="query = ''"
       />
       <span class="count">{{ shown }} / {{ total }}</span>
+    </div>
+
+    <div class="plugin-filters" role="tablist" :aria-label="pluginsSection.filterAria">
+      <button
+        v-for="tab in categoryTabs"
+        :key="tab.key"
+        type="button"
+        role="tab"
+        class="filter-chip"
+        :class="{ active: activeCategory === tab.key }"
+        :aria-selected="activeCategory === tab.key"
+        @click="activeCategory = tab.key"
+      >
+        <span>{{ tab.label }}</span>
+        <span class="chip-count">{{ tab.count }}</span>
+      </button>
     </div>
 
     <div v-for="group in groups" :key="group.key" class="plugin-group">

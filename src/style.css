@@ -355,6 +355,28 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
 .search input::placeholder { color: var(--text-mute); }
 .count { font-family: var(--mono); font-size: .8rem; color: var(--text-mute); white-space: nowrap; }
 
+.plugin-filters {
+  display: flex; flex-wrap: wrap; gap: .45rem;
+  margin-bottom: 1.4rem;
+}
+.filter-chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: var(--surface); color: var(--text-dim);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: .34rem .78rem; font-size: .84rem; font-family: inherit; font-weight: 500;
+  cursor: pointer; transition: border-color .18s, background .18s, color .18s;
+}
+.filter-chip:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-2); }
+.filter-chip.active {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+.chip-count {
+  font-family: var(--mono); font-size: .74rem; color: var(--text-mute);
+}
+.filter-chip.active .chip-count { color: var(--accent); }
+
 .plugin-group + .plugin-group { margin-top: 1.8rem; }
 .plugin-group-title {
   display: flex; align-items: baseline; gap: .6rem;

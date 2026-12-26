@@ -84,6 +84,9 @@ for (const [locale, dict] of [
     if (!dict.pluginsSection.groups[plugin.group]) {
       problems.push(`${locale}: 缺少分组标题 ${plugin.group}`)
     }
+    if (!plugin.category || plugin.category === 'all' || !dict.pluginsSection.categories[plugin.category]) {
+      problems.push(`${locale}: 插件「${plugin.name}」分类非法 → ${plugin.category}`)
+    }
   }
 }
 

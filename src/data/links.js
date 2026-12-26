@@ -30,7 +30,9 @@ export const links = {
   webApi: `${BLOB}/docs/api-reference/web.md`,
   websocketApi: `${BLOB}/docs/api-reference/websocket.md`,
   examples: `${BLOB}/examples/README.md`,
-  tools: `${BLOB}/tools/README.md`
+  tools: `${BLOB}/tools/README.md`,
+  pluginMaster: 'https://raw.githubusercontent.com/CabbirdAP/Cabbird/main/pluginmaster.json',
+  pluginTemplate: 'https://github.com/CabbirdAP/CabbirdPluginTemplate'
 }
 
 /** 下载渠道（URL 取自主仓库 include/cabbird/launcher/release_update.hpp，文案在各语言字典里） */

@@ -69,29 +69,37 @@ if (locale === 'zh') {
       'grad">菜鸡',
       '蓝色星原: 旅谣',
       '内建插件',
-      '22 个面向用户的内建插件',
+      '56 个面向用户的内建插件',
       '面向用户',
       '开发者模式',
-      '玩家坐标',
-      '状态条',
-      '实体透视',
-      '玩家传送',
-      '全局速度',
-      '帧率解锁',
-      '自由飞行',
-      '必定暴击',
-      '特殊奇波标记',
-      '收集物',
-      '自动解谜',
-      '自动拾取',
+      '奶蛙（Naiwa）',
+      '直接启动游戏',
+      '多队伍智能合轴',
+      '简化输出循环',
+      '伤害回放',
+      '战斗工具',
+      '路线捕捉',
+      '全图灭绝计划',
+      '奇波日报',
+      '探索雷达',
+      '探索工具',
+      '家园自动化',
+      '家园奇波排班',
+      '装备助手',
+      '抽卡记录',
       '更好的动作',
-      '相机工具',
-      '技能无冷却',
+      '第一人称视角',
+      '特殊外观&amp;不透明度',
+      '部件显隐编辑',
+      '状态条',
+      '帧率解锁',
       'IL2CPP 导出',
+      'Lua 脚本',
+      '对象检查器',
       'CabbirdLauncher.exe',
       'AzurPromilia.exe',
       'AzurPromiliaJP.exe',
-      '首次使用须知',
+      '使用须知',
       'cabbird-runtime.jsonl',
       '第三方插件安全提示',
       'CabbirdAP'
@@ -99,42 +107,50 @@ if (locale === 'zh') {
     '中文首页'
   )
   const cards = (home.match(/class="plugin"/g) ?? []).length
-  if (cards !== 23) {
-    console.error(`✗ 内建插件卡片数 ${cards} ≠ 23`)
+  if (cards !== 59) {
+    console.error(`✗ 内建插件卡片数 ${cards} ≠ 59`)
     ok = false
   } else {
-    console.log('✓ 内建插件卡片 23 张（22 面向用户 + 1 开发者模式）')
+    console.log('✓ 内建插件卡片 59 张（56 面向用户 + 3 开发者模式）')
   }
-  ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', '异环', '爱发电', 'Ko-fi', '没有大厂的命', 'hero-quote', 'horror-stage'], '中文首页无残留文案')
+  ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', '异环', '爱发电', 'Ko-fi', '没有大厂的命', 'hero-quote', 'horror-stage', '玩家坐标'], '中文首页无残留文案')
 } else {
   ok &&= expect(
     home,
     [
       'Azur Promilia',
       'Built-in plugins',
-      '22 player-facing built-in plugins',
+      '56 player-facing built-in plugins',
       'For players',
       'Developer mode',
-      'Player Coordinates',
-      'Status Bar',
-      'Entity Overlay',
-      'Player Teleport',
-      'Global Speed',
-      'FPS Unlock',
-      'Free Flight',
-      'Always Crit',
-      'Special Kibo Markers',
-      'Collectibles',
-      'Auto Puzzle',
-      'Auto Loot',
+      'Naiwa',
+      'Launch game directly',
+      'Adaptive Team Rotation',
+      'Easy Rotation',
+      'Damage Replay Viewer',
+      'Combat Tools',
+      'RouteCapture',
+      'Global Extermination',
+      'Kibo Daily',
+      'Radar',
+      'Exploration Tools',
+      'Home Automation',
+      'Home Kibo Planner',
+      'Equip Helper',
+      'Gacha Tracker',
       'Better Pose',
-      'Camera Tools',
-      'No Skill Cooldown',
+      'First Person',
+      'Special Appearance &amp; Opacity',
+      'Parts Hide',
+      'Status Bar',
+      'FPS Unlock',
       'IL2CPP Dump',
+      'Lua Console',
+      'Object Inspector',
       'CabbirdLauncher.exe',
       'AzurPromilia.exe',
       'AzurPromiliaJP.exe',
-      'Before You Start',
+      'Accept and continue',
       'cabbird-runtime.jsonl',
       'Third-party plugin safety',
       'CabbirdAP'
@@ -142,13 +158,13 @@ if (locale === 'zh') {
     '英文首页'
   )
   const cards = (home.match(/class="plugin"/g) ?? []).length
-  if (cards !== 23) {
-    console.error(`✗ 内建插件卡片数 ${cards} ≠ 23`)
+  if (cards !== 59) {
+    console.error(`✗ 内建插件卡片数 ${cards} ≠ 59`)
     ok = false
   } else {
-    console.log('✓ 内建插件卡片 23 张（22 player-facing + 1 developer）')
+    console.log('✓ 内建插件卡片 59 张（56 player-facing + 3 developer）')
   }
-  ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', 'Neverness', 'Afdian', 'Ko-fi', 'No big-tech fate', 'hero-quote', 'horror-stage'], '英文首页无残留文案')
+  ok &&= absent(home, ['Anomaly', 'HTGame.exe', 'dwmapi.dll', 'Neverness', 'Afdian', 'Ko-fi', 'No big-tech fate', 'hero-quote', 'horror-stage', 'Player Coordinates'], '英文首页无残留文案')
 }
 
 await server.close()
